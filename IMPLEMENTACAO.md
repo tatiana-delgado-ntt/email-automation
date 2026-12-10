@@ -103,16 +103,37 @@ tentar reutilizar a sessao manual na Action.
 ### Primeiro teste manual no GitHub
 
 O workflow [Teste Copilot - email ficticio](./.github/workflows/teste-copilot.yml)
-le apenas [um email ficticio](./data/email-ficticio-action.json), chama o CLI e
-valida um JSON reduzido com `ticket_id`, `summary` e `needs_triage`. Ainda nao
-usa a taxonomia/prompt completo, atribui responsaveis ou altera Excel.
+le [um email ficticio](./data/email-ficticio-action.json) e a tabela `Skills`
+da folha `Skills` de `data/Matriz Skills.xlsx`. Extrai pares unicos
+`Dominio | Competencia` (sem nomes/niveis), retirando apenas espacos nas pontas
+e preservando grafia e acentos. A matriz atual tem **49 pares unicos**.
 
-1. Rever e publicar estes dois ficheiros na branch predefinida do repositorio
-   remoto privado (commit e push).
+O CLI recebe o [prompt existente](./prompts/prompt-classificar-ticket.txt),
+a taxonomia e o assunto/corpo. A resposta e validada com as nove chaves do
+prompt, pertença do par a taxonomia e coerencia de `needs_triage`. Um par vazio
+com confianca zero e revisao e uma resposta valida; nao se exige que o LLM
+encontre sempre correspondencia. Ainda nao atribui responsaveis nem altera Excel.
+
+1. Rever e publicar o workflow, o email ficticio, `data/Matriz Skills.xlsx`,
+   o prompt, `requirements.txt` e os scripts em `src/` na branch predefinida do
+   repositorio remoto privado (commit e push). Nao e necessario publicar o
+   Excel de tickets ou a outra matriz para este teste.
 2. No GitHub, abrir **Actions -> Teste Copilot - email ficticio -> Run workflow**.
 3. Selecionar a branch e confirmar **Run workflow**.
 4. Se terminar com sucesso, abrir a execucao e descarregar o artifact
-   **resultado-copilot**, que contem `resultado-copilot.json`.
+   **resultado-copilot**, que contem `resultado-copilot.json` (nove campos) e
+   `taxonomia.json` (pares unicos enviados ao LLM).
+
+O Excel e lido em Python com `openpyxl`; a chamada e validacao do CLI ficam em
+`src/classificar-email.mjs`, em vez de codigo embutido no YAML. Apenas os pares
+sao incluidos no prompt, nao as linhas de pessoas da matriz.
+
+Testes locais, a partir da raiz deste repositorio:
+
+```text
+python -m unittest discover -s test -p "test_*.py"
+node --test test/classificar-email.test.mjs
+```
 
 Nao sao necessarios secrets Microsoft nem PAT para este teste. Se surgir erro
 de permissao/autenticacao Copilot, confirmar a politica da organizacao abaixo.
