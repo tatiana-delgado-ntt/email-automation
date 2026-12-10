@@ -1,0 +1,31 @@
+name: Check Outlook
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install msal requests
+
+      - name: Check Outlook
+        run: python check-outlook.py
+        env:
+          MS_TENANT_ID: ${{ vars.MS_TENANT_ID }}
+          MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
+          OUTLOOK_USER: ${{ vars.OUTLOOK_USER }}
+          MS_CLIENT_SECRET: ${{ secrets.MS_CLIENT_SECRET }}
