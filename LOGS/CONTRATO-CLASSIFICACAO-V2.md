@@ -1,0 +1,143 @@
+# Classificacao v2: catalogos e contrato preparado
+
+## Estado e limites
+
+Passos 1 a 4 implementados localmente em 2026-12-14:
+
+- [Catalogos extraidos](../data/catalogos-classificacao.json).
+- [Novo prompt](../prompts/prompt-classificar-ticket-v2.txt).
+- O classificador, os testes e o workflow usam a v2. O
+  [prompt anterior](../prompts/prompt-classificar-ticket.txt) fica como referencia,
+  nao e lido pela Action.
+- Nao foram feitas chamadas ao LLM, atribuicoes ou escritas nos Excel.
+- A v2 remove `category`; nao usa historico, frequencias ou um mapeamento
+  inferido entre macrocategorias e competencias.
+
+## Fontes e extracao
+
+| Campo JSON | Fonte | Valores unicos |
+|---|---|---:|
+| `macro_categorias` | `Tickets Table.xlsx`, folha `Tabelas Auxiliares`, W2:W54 | 53 |
+| `modulos` | Mesma folha, S2:S25 | 24 |
+| `pares` | `Matriz Skills.xlsx`, folha e tabela `Skills`, colunas `Dominio` e `Competencia` | 49 |
+
+Os dois ficheiros fonte estao em `data/Ficheiros Excel/`. Os cabecalhos sao
+`Macro Categorias` em W1 e `Módulo` em S1; nao sao valores permitidos.
+As colunas S e W foram percorridas ate ao fim da folha para confirmar que
+nao havia outros valores preenchidos. A tabela `Skills` ocupa A1:D687.
+
+Foram excluidos vazios e duplicados, retirando apenas espacos nas pontas.
+Grafia, acentos e maiusculas foram preservados. Nas duas listas, preservou-se
+a ordem da folha; nos pares, reutilizou-se a extracao ordenada existente.
+Nao se extrairam nomes, niveis ou registos de tickets.
+
+As contagens anteriores de 54 macrocategorias e 25 modulos incluiam cabecalhos.
+Existe `Integração SAP` entre as macrocategorias: isso nao demonstra que
+exista um par equivalente na matriz ou qual seja a competencia necessaria.
+
+O JSON em `data/` e apenas uma fotografia local para consulta. A Action nao o
+le nem o usa como fallback: executa [extrair_catalogos.py](../src/extrair_catalogos.py)
+em cada corrida e gera `catalogos-classificacao.json` em `RUNNER_TEMP`.
+Os cabecalhos sao localizados na primeira linha; as colunas correspondentes
+sao percorridas ate ao fim da folha, sem limitar a extracao aos intervalos
+atuais. Folhas/cabecalhos ausentes ou duplicados, listas vazias, formulas e
+valores nao textuais ou com quebras de linha fazem falhar o passo.
+A extracao de pares reutiliza o extrator da tabela `Skills`.
+
+## Entrada prevista
+
+A aplicacao fornece cinco seccoes ao prompt:
+
+1. `MACROCATEGORIAS`: valores de `macro_categorias`, um por linha.
+2. `MODULOS`: valores de `modulos`, um por linha.
+3. `TAXONOMIA`: pares de `pares`, como `Dominio | Competencia`, um por linha.
+4. `ASSUNTO`: string JSON.
+5. `CORPO`: string JSON.
+
+Os catalogos devem ser validados antes da chamada; catalogos ausentes ou
+invalidos sao erros de entrada, nao motivos para simular uma classificacao.
+O LLM nao precisa de acesso aos ficheiros Excel.
+
+## Saida prevista
+
+Exemplo estrutural com campos opcionais vazios, nao resultado de uma chamada.
+Os marcadores de dominio/competencia devem ser substituidos por um par real:
+
+```json
+{
+  "macro_categoria": "",
+  "confidence_macro_categoria": 0,
+  "modulo": "",
+  "confidence_modulo": 0,
+  "pares_candidatos": [
+    {
+      "dominio": "<dominio de um par real>",
+      "competencia": "<competencia do mesmo par>",
+      "confidence_par": 0.5,
+      "evidence": "Proposta incerta que exige revisao da adequacao ao pedido."
+    }
+  ],
+  "needs_triage": true,
+  "ticket_id": "",
+  "summary": "Informação insuficiente para identificar o pedido.",
+  "reason": "Sem macrocategoria ou módulo sustentados; par proposto exige revisão."
+}
+```
+
+Um candidato tem exatamente esta forma:
+
+```text
+{
+  "dominio": "<valor exato da taxonomia>",
+  "competencia": "<valor exato do mesmo par>",
+  "confidence_par": <numero entre 0 e 1>,
+  "evidence": "<evidencia breve em PT-PT>"
+}
+```
+
+- Sao exatamente nove chaves de topo, mas diferentes das nove anteriores.
+- As listas de candidatos exigem entre um e tres pares distintos e sustentados.
+  Lista vazia e erro de validacao, mesmo com triagem sinalizada.
+- A ordem indica adequacao decrescente, com confianca nao crescente.
+- Macrocategoria e modulo sao opcionais: as chaves devem existir, mas podem
+  conter `""`, com confianca zero. A ausencia ou baixa confianca destes
+  campos nao impoe triagem por si so. O par continua obrigatorio.
+- Nao se inventam pares nem alternativas para completar a lista. Sem um
+  par sustentado, a resposta nao pode ser aceite como valida.
+- As confiancas nao sao probabilidades calibradas.
+- A regra de triagem de 0.85 e provisoria, herdada da abordagem anterior,
+  e nao foi validada como limiar de acerto. Nao se adotou 0.5.
+- Sugestoes complementares ou ambiguidade nao resolvida exigem revisao.
+  A lista nao define regras de atribuicao com varias competencias.
+
+## Integracao e limites da validacao
+
+O codigo valida os tres catalogos antes de chamar o CLI e valida a resposta:
+chaves e tipos exatos, valores permitidos, confiancas finitas entre 0 e 1,
+pares exatos, sem duplicados e em ordem nao crescente, evidencia nao vazia
+e limite do resumo. Campos vazios exigem confianca zero.
+
+A triagem final e a proposta do LLM **OU** as condicoes objetivas calculadas
+em codigo (ticket_id vazio ou confianca do primeiro par inferior
+a 0.85). Uma lista vazia e rejeitada antes deste calculo.
+Se o codigo promover `false` a `true`, o CLI regista um aviso e
+persiste o resultado corrigido. Uma proposta `true` nunca e removida.
+Ambiguidade, complementaridade e suporte semantico nao sao comprovados por
+esta validacao estrutural; continuam sujeitos a revisao e experiencias.
+
+A Action executa os testes locais antes da interpretacao, usa o prompt v2
+e disponibiliza o resultado e os catalogos extraidos como artifacts.
+Nao guarda o historico nem envia os ficheiros Excel ao LLM.
+
+Os dois Excel devem estar disponiveis nos caminhos de `data/Ficheiros Excel/`
+no runner. Atualmente essa pasta ainda nao esta versionada; nao foi feito
+commit ou push de dados. Antes de correr remotamente, disponibilizar as
+fontes por um mecanismo autorizado. Se forem copias no repositorio, so as
+versoes publicadas na branch selecionada serao lidas; alterar um ficheiro
+local ou em SharePoint nao o atualiza automaticamente no runner.
+
+## Pendente: experiencias, apenas apos autorizacao
+
+Realizar experiencias controladas, sem escrita no Excel nem
+atribuicao automatica. Dados reais requerem autorizacao e anonimizacao
+antes de serem enviados ao Copilot.

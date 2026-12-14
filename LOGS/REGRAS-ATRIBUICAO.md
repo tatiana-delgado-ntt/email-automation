@@ -3,6 +3,12 @@
 Regras de negócio para implementar em código, sem dependência de Power
 Automate. Este documento não significa que a atribuição já esteja implementada.
 
+A classificação v2 devolve até três pares candidatos, não uma decisão de
+atribuição. Estas regras continuam a pressupor um único par validado; não
+aplicar a lista como se todas as competências fossem obrigatórias nem escolher
+automaticamente uma pessoa a partir dela. A integração da atribuição fica
+pendente de definição e validação.
+
 ## Entradas
 
 - Par **Domínio | Competência** identificado pelo LLM e validado na taxonomia.
