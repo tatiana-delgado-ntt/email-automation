@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -128,15 +128,8 @@ export function validarResultado(result, catalogos) {
   return { ...result, needs_triage: result.needs_triage || needsTriage };
 }
 
-function main() {
-  const root = process.env.GITHUB_WORKSPACE;
-  const temp = process.env.RUNNER_TEMP;
-  assert.ok(root && temp, 'Executar no runner do GitHub Actions.');
-  const catalogos = JSON.parse(readFileSync(join(temp, 'catalogos-classificacao.json'), 'utf8'));
-  const email = JSON.parse(readFileSync(join(root, 'data', 'email-ficticio-action.json'), 'utf8'));
-  const instrucoes = readFileSync(join(root, 'prompts', 'prompt-classificar-ticket-v2.txt'), 'utf8');
-  const prompt = prepararPrompt(instrucoes, email, catalogos);
-  const response = execFileSync('copilot', [
+function chamarCopilot(prompt, temp) {
+  return execFileSync('copilot', [
     '-p', prompt, '-s',
     '--disable-builtin-mcps', '--no-custom-instructions',
     '--deny-tool', 'shell', '--deny-tool', 'write'
@@ -144,16 +137,89 @@ function main() {
     cwd: temp,
     encoding: 'utf8',
     timeout: 120000,
-    stdio: ['ignore', 'pipe', 'inherit']
+    stdio: ['ignore', 'pipe', 'pipe']
   });
+}
+
+function interpretarResposta(response, catalogos) {
   const result = JSON.parse(response.trim());
-  console.log('Resumo do email ficticio devolvido:', JSON.stringify(result.summary));
   const validado = validarResultado(result, catalogos);
   if (validado.needs_triage !== result.needs_triage) {
     console.warn('Triagem obrigatoria pelas regras em codigo; proposta do LLM corrigida para true.');
   }
-  writeFileSync(join(temp, 'resultado-copilot.json'), JSON.stringify(validado, null, 2) + '\n');
-  console.log('JSON v2 validado com os catalogos atuais. Sem atribuicao ou escrita em Excel.');
+  return validado;
+}
+
+export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM }) {
+  validarCatalogos(catalogos);
+  assert.ok(instrucoes.trim(), 'O ficheiro de prompt esta vazio.');
+  const ficheiros = readdirSync(pasta, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.json'))
+    .map((entry) => entry.name).sort();
+  assert.ok(ficheiros.length > 0, 'A pasta nao contem emails JSON.');
+  assert.ok(!ficheiros.some((nome) => nome.toLowerCase() === '_resumo.json'),
+    'O nome _resumo.json esta reservado para o resumo do lote.');
+  mkdirSync(saida, { recursive: true });
+  const registos = [];
+  for (const ficheiro of ficheiros) {
+    let etapa = 'entrada';
+    let registo;
+    try {
+      const email = JSON.parse(readFileSync(join(pasta, ficheiro), 'utf8'));
+      const prompt = prepararPrompt(instrucoes, email, catalogos);
+      etapa = 'copilot';
+      const response = chamarLLM(prompt);
+      etapa = 'resposta';
+      const resultado = interpretarResposta(response, catalogos);
+      registo = { ficheiro, estado: 'ok', resultado };
+    } catch (error) {
+      const mensagens = {
+        entrada: 'Nao foi possivel ler o email ou o JSON nao tem o formato de entrada esperado.',
+        copilot: 'A chamada ao Copilot falhou ou excedeu o tempo limite.',
+        resposta: 'O Copilot nao devolveu JSON valido ou a resposta nao cumpre o contrato v2.'
+      };
+      registo = {
+        ficheiro, estado: 'erro',
+        erro: { etapa, tipo: error instanceof Error ? error.name : 'Erro', mensagem: mensagens[etapa] }
+      };
+      console.error(`Erro em ${ficheiro} (${etapa}): ${mensagens[etapa]}`);
+    }
+    // Erros de persistencia interrompem o lote em vez de esconder a perda de resultados.
+    writeFileSync(join(saida, ficheiro), JSON.stringify(registo, null, 2) + '\n');
+    registos.push(registo);
+  }
+  const resumo = {
+    total: registos.length,
+    sucessos: registos.filter(({ estado }) => estado === 'ok').length,
+    erros: registos.filter(({ estado }) => estado === 'erro').length,
+    ficheiros: registos.map(({ ficheiro, estado }) => ({ ficheiro, estado }))
+  };
+  writeFileSync(join(saida, '_resumo.json'), JSON.stringify(resumo, null, 2) + '\n');
+  console.log(`Lote terminado: ${resumo.sucessos} sucesso(s), ${resumo.erros} erro(s).`);
+  return resumo;
+}
+
+function main() {
+  const root = process.env.GITHUB_WORKSPACE;
+  const temp = process.env.RUNNER_TEMP;
+  assert.ok(root && temp, 'Executar no runner do GitHub Actions.');
+  const catalogos = JSON.parse(readFileSync(join(temp, 'catalogos-classificacao.json'), 'utf8'));
+  const instrucoes = readFileSync(join(root, 'prompts', 'prompt-classificar-ticket-v2.txt'), 'utf8');
+  const modo = process.env.EMAILS_TESTE || 'ficticio';
+  assert.ok(['ficticio', 'pasta'].includes(modo), 'Modo de teste invalido.');
+  if (modo === 'pasta') {
+    const resumo = processarPasta({
+      pasta: join(root, 'data', 'Emails JSONs'), saida: join(temp, 'resultados-emails'),
+      instrucoes, catalogos, chamarLLM: (prompt) => chamarCopilot(prompt, temp)
+    });
+    if (resumo.erros > 0) process.exitCode = 1;
+  } else {
+    const email = JSON.parse(readFileSync(join(root, 'data', 'email-ficticio-action.json'), 'utf8'));
+    const prompt = prepararPrompt(instrucoes, email, catalogos);
+    const validado = interpretarResposta(chamarCopilot(prompt, temp), catalogos);
+    writeFileSync(join(temp, 'resultado-copilot.json'), JSON.stringify(validado, null, 2) + '\n');
+    console.log('JSON v2 validado. Sem atribuicao ou escrita em Excel.');
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

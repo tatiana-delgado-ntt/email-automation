@@ -129,6 +129,15 @@ A Action executa os testes locais antes da interpretacao, usa o prompt v2
 e disponibiliza o resultado e os catalogos extraidos como artifacts.
 Nao guarda o historico nem envia os ficheiros Excel ao LLM.
 
+O campo `emails` no arranque manual permite escolher `pasta` (predefinido,
+todos os JSON diretamente em `data/Emails JSONs`) ou `ficticio`.
+O modo pasta chama o LLM uma vez por ficheiro, sequencialmente. Cada ficheiro
+do artifact envolve a resposta do contrato em `{ficheiro, estado, resultado}`,
+ou `{ficheiro, estado, erro}` quando falha; o contrato enviado ao LLM nao muda.
+O lote continua apos erros individuais, guarda `_resumo.json` e devolve
+codigo de saida de falha se algum email falhar. O upload de resultados
+parciais e tentado mesmo nesse caso. Erros globais nao sao ignorados.
+
 Os dois Excel devem estar disponiveis nos caminhos de `data/Ficheiros Excel/`
 no runner. Atualmente essa pasta ainda nao esta versionada; nao foi feito
 commit ou push de dados. Antes de correr remotamente, disponibilizar as

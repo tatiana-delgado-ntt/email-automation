@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
-import { prepararPrompt, validarResultado } from '../src/classificar-email.mjs';
+import { prepararPrompt, processarPasta, validarResultado } from '../src/classificar-email.mjs';
 
 const catalogos = {
   macro_categorias: ['Integração SAP', 'Acessos Dynamics'],
@@ -145,4 +147,67 @@ test('preserva limite de palavras e exclusao do ticket no resumo', () => {
     assert.throws(() => validarResultado({ ...valido, summary }, catalogos));
   }
   validarResultado({ ...valido, summary: Array(12).fill('palavra').join(' ') }, catalogos);
+});
+
+test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e erros', () => {
+  const root = mkdtempSync(join(tmpdir(), 'emails-lote-'));
+  try {
+    const pasta = join(root, 'entrada');
+    const saida = join(root, 'saida');
+    mkdirSync(pasta);
+    for (const nome of ['a.json', 'c.JSON', 'e.json', 'f.json']) {
+      writeFileSync(join(pasta, nome), JSON.stringify(email));
+    }
+    writeFileSync(join(pasta, 'b.json'), '{');
+    writeFileSync(join(pasta, 'd.json'), JSON.stringify({ subject: 'Sem corpo' }));
+    writeFileSync(join(pasta, 'ignorar.txt'), 'ignorar');
+    mkdirSync(join(pasta, 'subpasta.json'));
+    let chamadas = 0;
+    const resumo = processarPasta({
+      pasta, saida, instrucoes: 'INSTRUCOES', catalogos,
+      chamarLLM(prompt) {
+        assert.ok(prompt.includes('"Corpo"'));
+        chamadas++;
+        if (chamadas === 2) throw new Error('DADOS QUE NAO DEVEM SER GUARDADOS');
+        if (chamadas === 3) return JSON.stringify({ ...valido, pares_candidatos: [] });
+        return JSON.stringify({ ...valido, needs_triage: false,
+          pares_candidatos: [{ ...candidato, confidence_par: 0.5 }] });
+      }
+    });
+    assert.equal(chamadas, 4);
+    assert.deepEqual([resumo.total, resumo.sucessos, resumo.erros], [6, 2, 4]);
+    assert.deepEqual(resumo.ficheiros.map(({ ficheiro }) => ficheiro),
+      ['a.json', 'b.json', 'c.JSON', 'd.json', 'e.json', 'f.json']);
+    assert.deepEqual(JSON.parse(readFileSync(join(saida, '_resumo.json'), 'utf8')), resumo);
+    for (const nome of ['a.json', 'f.json']) {
+      const registo = JSON.parse(readFileSync(join(saida, nome), 'utf8'));
+      assert.equal(registo.estado, 'ok');
+      assert.equal(registo.resultado.needs_triage, true);
+    }
+    for (const [nome, etapa] of [['b.json', 'entrada'], ['c.JSON', 'copilot'],
+      ['d.json', 'entrada'], ['e.json', 'resposta']]) {
+      const texto = readFileSync(join(saida, nome), 'utf8');
+      const registo = JSON.parse(texto);
+      assert.equal(registo.estado, 'erro');
+      assert.equal(registo.erro.etapa, etapa);
+      assert.ok(!texto.includes('DADOS QUE NAO DEVEM'));
+    }
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});
+
+test('lote rejeita pasta vazia e catalogos invalidos sem chamadas ao LLM', () => {
+  const pasta = mkdtempSync(join(tmpdir(), 'emails-vazios-'));
+  try {
+    const opcoes = {
+      pasta, saida: join(pasta, 'saida'), instrucoes: 'INSTRUCOES', catalogos,
+      chamarLLM: () => assert.fail('Nao deve chamar LLM')
+    };
+    assert.throws(() => processarPasta(opcoes), /nao contem emails JSON/);
+    assert.throws(() => processarPasta({ ...opcoes, catalogos: {} }));
+    assert.throws(() => processarPasta({ ...opcoes, pasta: join(pasta, 'inexistente') }));
+  } finally {
+    rmSync(pasta, { recursive: true });
+  }
 });

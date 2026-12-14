@@ -9,13 +9,14 @@ Ler emails no Outlook -> classificar com LLM -> validar em codigo
 -> escolher responsavel por regras -> atualizar Excel -> guardar progresso
 ```
 
-**Hoje existe um fluxo de teste manual com um email ficticio.**
+**Hoje existe um fluxo de teste manual para um email ficticio ou para todos
+os JSON diretamente na pasta `data/Emails JSONs`.**
 
 | Componente | Estado |
 |---|---|
 | Extrair catalogos dos Excel em cada execucao | Implementado e verificado localmente |
 | Prompt v2: macrocategoria, modulo e ate tres pares dominio/competencia | Integrado no codigo e workflow locais |
-| Validar a resposta e impor triagem em codigo | Implementado; 18 testes locais passaram |
+| Validar a resposta e impor triagem em codigo | Implementado com testes locais |
 | Experiencias com o LLM usando a v2 | Ainda nao realizadas |
 | Ler automaticamente emails do Outlook | Por implementar; acesso automatico Graph aguarda IT |
 | Escolher responsaveis e escrever no Excel | Por implementar |
@@ -27,12 +28,14 @@ Alteracoes locais so chegam a Action depois de disponibilizadas na branch usada.
 
 ## 2. O que acontece num run
 
-Workflow: [Teste Copilot - email ficticio](../.github/workflows/teste-copilot.yml).
-Arranque manual no GitHub: **Actions -> Teste Copilot - email ficticio -> Run workflow**.
+Workflow: [Teste Copilot - emails](../.github/workflows/teste-copilot.yml).
+Arranque manual no GitHub: **Actions -> Teste Copilot - emails -> Run workflow**.
+Selecionar a branch e o campo **emails**: `pasta` (predefinido, todos os JSON
+da pasta) ou `ficticio` (o exemplo isolado).
 Ainda nao ha agendamento.
 
 1. **Obter ficheiros da branch selecionada.**
-   A Action descarrega o email ficticio, os dois Excel, o prompt v2,
+   A Action descarrega os emails JSON, o email ficticio, os dois Excel, o prompt v2,
    o codigo, os testes e as dependencias. Nao le o computador local.
 
 2. **Preparar Python e executar os testes dos extratores.**
@@ -62,10 +65,14 @@ Ainda nao ha agendamento.
 
    ```text
    prompt v2 + macrocategorias + modulos + pares
-   + assunto e corpo de email-ficticio-action.json
+   + assunto e corpo de um email JSON
    ```
 
-   Usa o [prompt v2](../prompts/prompt-classificar-ticket-v2.txt) e apenas
+   Usa o [prompt v2](../prompts/prompt-classificar-ticket-v2.txt).
+   No modo `pasta`, percorre os JSON diretamente em
+   [Emails JSONs](../data/Emails%20JSONs/), por nome, sem subpastas:
+   **uma chamada independente por ficheiro**, sequencialmente.
+   No modo `ficticio`, usa apenas
    [este email ficticio](../data/email-ficticio-action.json).
    O LLM recebe texto com os catalogos, nao os Excel, pessoas ou historico.
    A chamada usa o `GITHUB_TOKEN` da Action, nao o token Microsoft.
@@ -75,7 +82,9 @@ Ainda nao ha agendamento.
    ID, resumo, justificacao e `needs_triage`. Ja nao devolve `category`.
    O codigo verifica campos, tipos, valores permitidos, pares, duplicados,
    ordenacao, confiancas e tamanho do resumo.
-   - Resposta estruturalmente invalida: o run falha.
+   - Resposta estruturalmente invalida: o email fica com erro.
+     No modo pasta, continua com os restantes e termina com estado de falha
+     se pelo menos um email falhar. Falhas globais de extracao/testes param o run.
    - Macrocategoria e modulo podem ficar vazios (`""`), com confianca zero.
      As chaves continuam obrigatorias; a ausencia destes valores nao invalida
      a resposta nem impoe triagem por si so.
@@ -89,14 +98,22 @@ Ainda nao ha agendamento.
    Validar o formato nao comprova a correcao semantica da classificacao.
 
 7. **Guardar o resultado para download.**
-   O artifact **resultado-copilot** contem `resultado-copilot.json`
-   e `catalogos-classificacao.json`, com retencao de **7 dias**.
+   O artifact **resultado-copilot** contem os catalogos usados e:
+   - Modo `pasta`: um ficheiro por email com `ficheiro`, `estado` e
+     `resultado` ou `erro`, mais `_resumo.json` com contagens e estados.
+     `_resumo.json` e um nome reservado, nao pode ser um email de entrada.
+   - Modo `ficticio`: `resultado-copilot.json`, com a resposta validada.
+
+   Retencao: **7 dias**. O upload e tentado mesmo com falhas, para permitir
+   consultar os resultados parciais. Erros identificam a etapa sem copiar
+   corpo, resposta bruta ou stderr do CLI para os logs.
    Nao ha commit, atribuicao de responsavel ou escrita nos Excel.
    A pasta [output/](../output/) nao e usada.
 
 ## 3. O que nao participa neste run
 
-- As pastas de emails reais em [data/](../data/) nao sao processadas.
+- As pastas de emails EML e Markdown em [data/](../data/) nao sao processadas.
+  Apenas `Emails JSONs` participa quando se escolhe o modo `pasta`.
 - [catalogos-classificacao.json](../data/catalogos-classificacao.json)
   em `data/` e so uma fotografia local para consulta; a Action gera o seu.
 - [Skills equipa.xlsx](../data/Ficheiros%20Excel/Skills%20equipa.xlsx)
@@ -110,15 +127,17 @@ Ainda nao ha agendamento.
 ## 4. Proximos passos
 
 1. **Preparar a execucao remota da v2.**
-   Disponibilizar codigo e os dois Excel nos caminhos esperados pelo runner,
+   Disponibilizar codigo, emails JSON e os dois Excel nos caminhos esperados pelo runner,
    por um meio autorizado. Na ultima verificacao, a pasta dos Excel ainda
    nao estava versionada. O workflow atual espera-os na branch selecionada;
    nao descarrega automaticamente de SharePoint.
    Nao publicar dados internos sem autorizacao.
 
 2. **Realizar experiencias controladas, apos autorizacao.**
-   Comecar pelo email ficticio, rever sugestoes e abstencoes e so depois
-   ampliar os casos. Dados reais exigem autorizacao e anonimizacao.
+   Escolher `pasta` para testar os JSON preparados, ou `ficticio` para um teste
+   isolado. Rever sugestoes e erros. Cada JSON origina uma chamada e pode
+   consumir creditos; o limite do job foi aumentado para 60 minutos
+   (ate 2 minutos por chamada). Dados reais exigem autorizacao e anonimizacao.
    Nao confundir mais campos preenchidos com mais acertos.
 
 3. **Ligar a leitura Outlook quando houver acesso Graph.**
