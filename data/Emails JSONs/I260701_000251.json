@@ -1,0 +1,7 @@
+{
+  "subject": "Dynamics não está a gerar fluxo para SAP",
+  "body": {
+    "contentType": "text",
+    "content": "Bom dia,\n\nEstamos a tentar submeter uma solicitação em Dynamics e não está a gerar fluxo em SAP. Já realizámos várias tentativas, Entrada direta e Mudança de COM, com mudança de titularidade, com datas diferentes e nenhum pedido está a gerar fluxo em SAP. Podem verificar e submeter o pedido pf?\n\nDados:\nCUI:PT1605000008326081ZQ\nNIF 281750645\nAG-260623-3289653\nEntrada direta de acordo com a informação indicada pelo cliente\n\nDynamics:\n[cid:image001.png]\n\nSAP, pedido de contratação:\n[cid:image002.png]\n\nSAP, erros de integração:\n[cid:image003.png]\n\nHistório de ações em Dynamics:\n[cid:image004.png]\n\nDocumentação validada:\n[cid:image005.png]\n\nMelhores cumprimentos,\nCT"
+  }
+}

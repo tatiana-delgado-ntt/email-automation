@@ -1,0 +1,7 @@
+{
+  "subject": "Campo de produto & serviço não obrigatório",
+  "body": {
+    "contentType": "text",
+    "content": "Boa tarde,\n\nno CR-457 foi implementada a obrigatoriedade do preenchimento do produto & serviço na criação de casos via Dynamics-Sales. Esta obrigatoriedade deixou de estar ativa em setembro de 2025. Foi aberto o incidente I250903_000410. Sobre este incidente, foi referido que o erro seria corrigido no âmbito da garantia do CR-1589.\n\nNo entanto, verificamos que o campo continua sem ser de preenchimento obrigatório. Podem, por favor, reverter a situação?\n\nObrigado."
+  }
+}
