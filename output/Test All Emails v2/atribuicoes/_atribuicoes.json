@@ -1,0 +1,275 @@
+[
+  {
+    "ficheiro": "Pedido-analise-I260313_000399.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Helena Pires",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Débora Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "João Cunha",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Miguel Martins",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      }
+    ],
+    "escolhido": "Helena Pires",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000493.json",
+    "estado": "sem_classificacao"
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000514.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000555-anexo.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000169.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000185.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000206.json",
+    "estado": "sem_classificacao"
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000246-Baixa.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000246-Media.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000251.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000374-Baixa.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000374-Media.json",
+    "estado": "sem_classificacao"
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000406.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000412.json",
+    "estado": "sem_classificacao"
+  },
+  {
+    "ficheiro": "S260701_000083.json",
+    "estado": "triagem",
+    "motivo": "needs_triage proposto pelo LLM."
+  },
+  {
+    "ficheiro": "S260701_000231.json",
+    "estado": "sem_classificacao"
+  },
+  {
+    "ficheiro": "S260701_000253.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Débora Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "João Cunha",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Helena Pires",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "Miguel Martins",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 1
+      }
+    ],
+    "escolhido": "Marta Raeiro",
+    "motivo": "Carga 0, score 4.0."
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000185.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração Dynamics/Apttus",
+    "confidence_macro_categoria": 0.35,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "O erro de integração \"Já existe pedido ativo\" impede a criação da OS; pode ter origem em lógica de validação, mas o email não demonstra a causa."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Frota + Electric EMSP + PIC",
+        "confidence_par": 0.15,
+        "evidence": "O Ponto de Entrega e a OS sugerem um contexto de contratos de energia ou frota, mas o email não o confirma."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Contrato integrado automaticamente não gera OS por erro de pedido ativo",
+    "reason": "O sistema de origem e a causa não são claros: o email indica apenas um erro de integração por pedido ativo existente no Ponto de Entrega. As opções de par são pouco sustentadas e não se distinguem entre si. Os identificadores R-... e AG-... do assunto não estão rotulados como ticket, por isso ticket_id fica vazio. Recomenda-se triagem por ambiguidade na escolha do par e por falta de informação essencial."
+  }
+}

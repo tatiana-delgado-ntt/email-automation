@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000246-Baixa.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "O erro surge ao criar o contrato após a oportunidade em Dynamics; a causa não está demonstrada e pode envolver lógica de servidor, mas o erro só vem em anexo."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Galp +  WMCard",
+        "confidence_par": 0.15,
+        "evidence": "O contrato EuSouOneGalp pode relacionar-se com este âmbito, mas o email não o confirma."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Erro ao criar contrato EuSouOneGalp a partir de oportunidade em Dynamics",
+    "reason": "A mensagem de erro está apenas num anexo não visível, por isso a causa e o módulo não se distinguem. Macrocategoria e pares são hipóteses fracas, e o módulo fica vazio por falta de evidência. Os pares candidatos são alternativas não resolvidas, por isso propõe-se triagem."
+  }
+}

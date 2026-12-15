@@ -1,0 +1,22 @@
+{
+  "ficheiro": "S260701_000253.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.85,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.4,
+        "evidence": "O pedido é corrigir um campo (CIF) numa ficha de cliente em Dynamics 365, o que parece uma alteração de dados; a competência é a mais próxima, mas a correspondência é incerta."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Correção do CIF inserido erradamente na ficha de cliente Dynamics",
+    "reason": "Pedido claro de alteração de dados de um cliente no Dynamics 365. O módulo Sales (Core) é uma inferência com pouco suporte, porque o email não o indica. A taxonomia não tem uma competência específica para correção de dados, por isso o par proposto tem confiança baixa."
+  }
+}
