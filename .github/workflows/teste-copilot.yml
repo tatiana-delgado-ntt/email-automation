@@ -19,7 +19,7 @@ permissions:
 jobs:
   teste-copilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout dos ficheiros de classificacao
@@ -63,7 +63,7 @@ jobs:
       - name: Validar montagem do prompt e contrato v2
         run: node --test test/classificar-email.test.mjs
 
-      - name: Interpretar emails e validar respostas
+      - name: Interpretar emails, validar e tentar uma correcao se necessario
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EMAILS_TESTE: ${{ inputs.emails }}
@@ -84,6 +84,8 @@ jobs:
           name: resultado-copilot
           path: |
             ${{ runner.temp }}/resultado-copilot.json
+            ${{ runner.temp }}/resultado-copilot-tentativas.json
+            ${{ runner.temp }}/resultados-finais.json
             ${{ runner.temp }}/catalogos-classificacao.json
             ${{ runner.temp }}/resultados-emails/
             ${{ runner.temp }}/atribuicoes/

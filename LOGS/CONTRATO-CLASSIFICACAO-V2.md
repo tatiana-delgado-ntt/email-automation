@@ -102,12 +102,16 @@ Um candidato tem exatamente esta forma:
 - Macrocategoria e modulo sao opcionais: as chaves devem existir, mas podem
   conter `""`, com confianca zero. A ausencia ou baixa confianca destes
   campos nao impoe triagem por si so. O par continua obrigatorio.
-- Nao se inventam pares nem alternativas para completar a lista. Sem um
-  par sustentado, a resposta nao pode ser aceite como valida.
+- Nao se inventam pares nem alternativas para completar a lista. Com pouca
+  evidencia, propoe-se o par mais plausivel da taxonomia com confianca baixa;
+  sem enquadramento minimamente sustentado, sinaliza-se triagem.
 - As confiancas nao sao probabilidades calibradas.
 - Nao ha limiar de triagem na validacao: a confianca e usada na atribuicao
   (limiar 0.3 em `src/atribuir.py`), nao para forcar `needs_triage`.
-- Sugestoes complementares ou ambiguidade nao resolvida exigem revisao.
+- O objetivo e encaminhar a investigacao, nao diagnosticar a causa.
+  Alternativas plausiveis e competencias complementares nao exigem triagem
+  por si so; o prompt reserva-a para pedidos incompreensiveis ou sem
+  enquadramento minimamente sustentado na taxonomia.
   O uso de varios pares na atribuicao esta descrito em REGRAS-ATRIBUICAO.md.
 
 ## Integracao e limites da validacao
@@ -116,6 +120,9 @@ O codigo valida os tres catalogos antes de chamar o CLI e valida a resposta:
 chaves e tipos exatos, valores permitidos, confiancas finitas entre 0 e 1,
 pares exatos, sem duplicados e em ordem nao crescente, evidencia nao vazia
 e limite do resumo. Campos vazios exigem confianca zero.
+O prompt pede no maximo 12 palavras no resumo; a validacao aceita de 1 a 16,
+sem cortar ou modificar o texto. Os erros de validacao incluem campo/caminho;
+campos em falta sao enumerados e os extras sao contados sem expor os seus nomes.
 
 `needs_triage` e a proposta do LLM, sem recalculo em codigo: um `ticket_id`
 vazio (pedido de ticket novo) ou confianca baixa nao impoem triagem.
@@ -129,9 +136,26 @@ Nao guarda o historico nem envia os ficheiros Excel ao LLM.
 
 O campo `emails` no arranque manual permite escolher `pasta` (predefinido,
 todos os JSON diretamente em `data/Emails JSONs`) ou `ficticio`.
-O modo pasta chama o LLM uma vez por ficheiro, sequencialmente. Cada ficheiro
-do artifact envolve a resposta do contrato em `{ficheiro, estado, resultado}`,
-ou `{ficheiro, estado, erro}` quando falha; o contrato enviado ao LLM nao muda.
+O modo pasta chama o LLM inicialmente uma vez por ficheiro, sequencialmente.
+Se o JSON ou contrato forem invalidos, o script pede uma unica correcao,
+enviando o pedido original, a resposta anterior como dados nao confiaveis e o
+primeiro problema de validacao encontrado. A resposta corrigida e novamente
+validada; nao ha terceira chamada. Falhas de entrada ou do CLI nao sao repetidas.
+O mesmo mecanismo aplica-se ao modo ficticio.
+
+Cada ficheiro do artifact envolve a resposta do contrato em
+`{ficheiro, estado, resultado, tentativas}`, ou
+`{ficheiro, estado, erro, tentativas}` quando falha.
+Cada tentativa regista numero, estado e erro seguro quando aplicavel;
+nao guarda a resposta bruta. `erro` representa a falha final, enquanto
+`tentativas` preserva tambem a falha inicial, mesmo que a correcao resulte.
+Erros de entrada ficam com `tentativas: []`. O contrato enviado ao LLM nao muda.
+No modo ficticio, a resposta validada mantem o formato anterior; o estado e o
+historico ficam num artifact separado, `resultado-copilot-tentativas.json`.
+Em ambos os modos, `resultados-finais.json` na raiz do artifact consolida
+uma entrada por email com ficheiro, estado, tentativas e resultado final
+validado (apos eventual correcao), ou erro quando nao ha resposta valida.
+Nao inclui respostas brutas rejeitadas nem substitui os ficheiros individuais.
 O lote continua apos erros individuais, guarda `_resumo.json` e devolve
 codigo de saida de falha se algum email falhar. O upload de resultados
 parciais e tentado mesmo nesse caso. Erros globais nao sao ignorados.

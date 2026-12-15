@@ -10,6 +10,9 @@ Não uses frequências históricas, responsáveis ou classificações de outros 
 OBJETIVO
 1. Propor a macrocategoria e o módulo mais adequados ao pedido.
 2. Propor entre um e três pares Domínio | Competência úteis para investigar ou resolver o pedido.
+Escolhe competências para encaminhar a investigação; não precisas de conhecer a causa técnica.
+Um sintoma ou uma operação pedida pode justificar uma competência de investigação,
+mesmo sem diagnóstico, mecanismo de falha ou solução confirmados.
 São decisões distintas: não existe um mapeamento obrigatório entre os catálogos.
 Não confundas sintomas com a causa demonstrada nem inventes detalhes técnicos.
 
@@ -43,8 +46,11 @@ Devolve sempre pelo menos um candidato, mesmo com pouca evidência: nesse caso
 usa o par mais plausível com confidence_par baixa e explica a limitação em reason.
 evidence é uma frase curta em PT-PT que relaciona o pedido com a competência;
 explicita a incerteza sem afirmar uma causa que o email não demonstra.
-Se o pedido exigir várias competências complementares, indica isso em reason
-e sinaliza triagem; uma lista de candidatos não autoriza atribuição a uma pessoa.
+Se vários pares forem plausíveis, explica em reason se são alternativas
+ou competências complementares para investigar ou resolver o pedido.
+Isso não implica, por si só, triagem.
+A aplicação usará os pares e as respetivas confianças para selecionar um
+responsável segundo as regras de competências e carga; não escolhas pessoas.
 
 CONFIANÇA E TRIAGEM
 confidence_macro_categoria, confidence_modulo e confidence_par são números entre 0 e 1.
@@ -52,15 +58,16 @@ Refletem suporte na evidência, não probabilidades calibradas de acerto.
 Não aumentes a confiança para evitar triagem.
 needs_triage é uma proposta de revisão, não autorização para atribuir ou escrever no Excel.
 Usa a seguinte regra, sem autorizar atribuição automática:
-needs_triage é true apenas se o email não permitir uma classificação fiável por razões de conteúdo:
-- há ambiguidade não resolvida na escolha do par;
-- o pedido exige competências complementares ou inclui trabalhos independentes;
-- falta informação essencial ou não há um pedido legítimo compreensível.
+needs_triage é true apenas se o pedido for incompreensível ou não existir um
+enquadramento minimamente sustentado na TAXONOMIA para encaminhar a investigação.
+Falta de causa técnica, diagnóstico ou solução não basta para sinalizar triagem.
+Alternativas próximas, competências complementares ou incerteza entre pares plausíveis
+não implicam triagem por si só: propõe os pares e explica as limitações em reason.
 Um ticket_id vazio NÃO justifica triagem (é normal em pedidos de abertura de ticket).
 A confiança baixa, por si só, também não: a aplicação decide pelos valores de confiança.
 Caso contrário, needs_triage é false.
-A presença de alternativas não demonstra, por si só, ambiguidade não resolvida:
-explica em reason quando não for possível distinguir a proposta principal das restantes.
+Explica em reason quando a proposta principal não se distingue claramente das restantes,
+sem confundir essa incerteza com impossibilidade de encaminhar o pedido.
 
 IDENTIFICADOR E TEXTO
 ticket_id: identificador explicitamente rotulado no email como ticket, incidente
@@ -68,7 +75,7 @@ ou pedido de suporte já existente. Preserva grafia e zeros iniciais. Não uses 
 contrato, entrega ou mensagem. Sem um único identificador inequívoco (por exemplo,
 quando o email pede a abertura de um ticket novo), devolve "".
 Não acrescentes espaços nas pontas de ticket_id.
-summary: resumo factual em PT-PT, com uma a doze palavras, sem dados pessoais,
+summary: resumo factual em PT-PT, com no máximo doze (12) palavras, sem dados pessoais,
 segredos ou identificadores de tickets. Se o pedido não for compreensível,
 resume essa insuficiência sem inventar um pedido.
 reason: justificação breve em PT-PT das escolhas e das limitações relevantes.

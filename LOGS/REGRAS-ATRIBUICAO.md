@@ -40,6 +40,30 @@ Número de tickets cujo **Responsável** é a pessoa e cuja **Ação Equipa** é
 (pendente, reclassificado, transferido...) não contam. Na simulação, a carga
 sobe em memória a cada atribuição sugerida a um ticket novo.
 
+### Como evolui a carga durante uma simulação
+
+1. O LLM classifica os emails; não recebe pessoas, cargas ou decisões de atribuição.
+2. No início do passo de atribuição, o código lê a carga dos Excel uma vez.
+3. Percorre os resultados sequencialmente, por ordem do nome do ficheiro
+   (não por data, prioridade ou ordem de chegada).
+4. Escolhe uma pessoa com a carga disponível nesse momento e regista essa
+   carga na decisão. Se o estado for `sugerida` e o ID não constar dos tickets
+   existentes, soma 1 à carga dessa pessoa num dicionário em memória.
+5. A decisão seguinte usa essa carga atualizada. Triagem, ausência de
+   classificação/candidatos e sugestões para tickets existentes não a aumentam.
+
+Exemplo da corrida v2: Helena começa com carga 0 e é sugerida para
+`Pedido-analise-I260313_000399.json`. A carga em memória passa para 1.
+Quando se avalia `S260701_000253.json`, Marta ainda tem carga 0 e é escolhida.
+O LLM não participa nesta atualização; é o código que simula a distribuição.
+
+Não há escrita na `Tickets Table`. A carga simulada perde-se quando o processo
+termina; um novo run volta a ler os Excel, sem recuperar as sugestões anteriores.
+O JSON conserva as decisões e a carga considerada para cada uma, não constitui
+um registo de atribuições reais. Mudar a ordem dos ficheiros pode mudar as escolhas.
+Ainda não existe controlo de duplicados no lote: mensagens do mesmo ticket
+ausente do Excel podem gerar várias sugestões e incrementos.
+
 ## 5. Escolha do responsável
 
 - **Um só par usado:** menor carga; depois maior nível; depois nome (ordem alfabética).
