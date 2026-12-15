@@ -16,10 +16,11 @@ os JSON diretamente na pasta `data/Emails JSONs`.**
 |---|---|
 | Extrair catalogos dos Excel em cada execucao | Implementado e verificado localmente |
 | Prompt v2: macrocategoria, modulo e ate tres pares dominio/competencia | Integrado no codigo e workflow locais |
-| Validar a resposta e impor triagem em codigo | Implementado com testes locais |
-| Experiencias com o LLM usando a v2 | Ainda nao realizadas |
+| Validar a resposta (a triagem vem so do LLM) | Implementado com testes locais |
+| Experiencias com o LLM usando a v2 | 1.a corrida feita (17 emails: 13 ok, 4 erros); falta repetir com as alteracoes |
 | Ler automaticamente emails do Outlook | Por implementar; acesso automatico Graph aguarda IT |
-| Escolher responsaveis e escrever no Excel | Por implementar |
+| Atribuicao simulada (`src/atribuir.py`, sem escrever nos Excel) | Implementada com testes locais; por correr no GitHub |
+| Escrever responsaveis no Excel | Por implementar |
 | Agendamento e controlo de emails ja processados | Por implementar |
 
 O teste anterior com Copilot em Actions funcionou com o contrato antigo.
@@ -82,7 +83,8 @@ Ainda nao ha agendamento.
    ID, resumo, justificacao e `needs_triage`. Ja nao devolve `category`.
    O codigo verifica campos, tipos, valores permitidos, pares, duplicados,
    ordenacao, confiancas e tamanho do resumo.
-   - Resposta estruturalmente invalida: o email fica com erro.
+   - Resposta estruturalmente invalida: o email fica com erro, e o JSON
+     indica o motivo em `erro.motivo` (sem copiar o corpo do email).
      No modo pasta, continua com os restantes e termina com estado de falha
      se pelo menos um email falhar. Falhas globais de extracao/testes param o run.
    - Macrocategoria e modulo podem ficar vazios (`""`), com confianca zero.
@@ -90,25 +92,31 @@ Ainda nao ha agendamento.
      a resposta nem impoe triagem por si so.
    - E obrigatorio devolver **entre um e tres pares** validos da taxonomia.
      Uma lista vazia faz falhar a validacao, mesmo com `needs_triage: true`.
-   - Um par com baixa confianca e estruturalmente valido, mas exige triagem.
-     O codigo impoe triagem se o ID estiver vazio ou a confianca do primeiro
-     par for inferior a **0.85**, e nunca remove uma revisao pedida pelo LLM.
+   - `ticket_id` vazio e normal (pedido de ticket novo) e nao e erro nem triagem.
+     `needs_triage` e a proposta do LLM, sem recalculo em codigo; a confianca
+     e usada no passo seguinte, na atribuicao.
 
-   O limiar e provisorio; confianca declarada nao e probabilidade de acerto.
+   Confianca declarada nao e probabilidade de acerto.
    Validar o formato nao comprova a correcao semantica da classificacao.
 
-7. **Guardar o resultado para download.**
+7. **Simular a atribuicao (so no modo `pasta`).**
+   [atribuir.py](../src/atribuir.py) le os resultados, a matriz de skills e os
+   tickets (so para contar carga), e escreve `_atribuicoes.json`. Nao escreve nos Excel.
+   Regras e parametros em [REGRAS-ATRIBUICAO.md](./REGRAS-ATRIBUICAO.md).
+
+8. **Guardar o resultado para download.**
    O artifact **resultado-copilot** contem os catalogos usados e:
    - Modo `pasta`: um ficheiro por email com `ficheiro`, `estado` e
-     `resultado` ou `erro`, mais `_resumo.json` com contagens e estados.
+     `resultado` ou `erro`, mais `_resumo.json` com contagens e estados,
+     e a pasta `atribuicoes/` com `_atribuicoes.json`.
      `_resumo.json` e um nome reservado, nao pode ser um email de entrada.
    - Modo `ficticio`: `resultado-copilot.json`, com a resposta validada.
 
    Retencao: **7 dias**. O upload e tentado mesmo com falhas, para permitir
    consultar os resultados parciais. Erros identificam a etapa sem copiar
    corpo, resposta bruta ou stderr do CLI para os logs.
-   Nao ha commit, atribuicao de responsavel ou escrita nos Excel.
-   A pasta [output/](../output/) nao e usada.
+   Nao ha commit nem escrita nos Excel; a atribuicao e apenas simulada.
+   A pasta [output/](../output/) nao e usada pela Action (e onde guardas os downloads).
 
 ## 3. O que nao participa neste run
 
@@ -145,11 +153,10 @@ Ainda nao ha agendamento.
    Ler corpo completo, tratar paginacao/erros e guardar IDs/checkpoint.
    O login manual no Graph Explorer nao autentica a Action.
 
-4. **Definir e implementar atribuicao e persistencia.**
-   As [regras de atribuicao](./REGRAS-ATRIBUICAO.md) pressupõem um unico par
-   validado: falta definir como tratar as varias sugestoes da v2.
-   Implementar selecao de candidatos, carga e desempates em codigo.
-   Decidir a origem/destino atualizado dos Excel, testar numa copia,
+4. **Afinar a atribuicao e implementar a persistencia.**
+   A atribuicao simulada ja existe (parametros em `src/atribuir.py`); falta
+   analisar o `_atribuicoes.json` e afinar limiar, margens e o criterio de carga.
+   Depois decidir a origem/destino atualizado dos Excel, testar numa copia,
    preservar campos manuais e detetar conflitos de edicao.
 
 5. **Validar o fluxo completo antes de automatizar.**

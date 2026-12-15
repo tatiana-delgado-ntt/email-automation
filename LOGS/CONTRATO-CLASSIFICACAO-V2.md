@@ -105,10 +105,10 @@ Um candidato tem exatamente esta forma:
 - Nao se inventam pares nem alternativas para completar a lista. Sem um
   par sustentado, a resposta nao pode ser aceite como valida.
 - As confiancas nao sao probabilidades calibradas.
-- A regra de triagem de 0.85 e provisoria, herdada da abordagem anterior,
-  e nao foi validada como limiar de acerto. Nao se adotou 0.5.
+- Nao ha limiar de triagem na validacao: a confianca e usada na atribuicao
+  (limiar 0.3 em `src/atribuir.py`), nao para forcar `needs_triage`.
 - Sugestoes complementares ou ambiguidade nao resolvida exigem revisao.
-  A lista nao define regras de atribuicao com varias competencias.
+  O uso de varios pares na atribuicao esta descrito em REGRAS-ATRIBUICAO.md.
 
 ## Integracao e limites da validacao
 
@@ -117,11 +117,9 @@ chaves e tipos exatos, valores permitidos, confiancas finitas entre 0 e 1,
 pares exatos, sem duplicados e em ordem nao crescente, evidencia nao vazia
 e limite do resumo. Campos vazios exigem confianca zero.
 
-A triagem final e a proposta do LLM **OU** as condicoes objetivas calculadas
-em codigo (ticket_id vazio ou confianca do primeiro par inferior
-a 0.85). Uma lista vazia e rejeitada antes deste calculo.
-Se o codigo promover `false` a `true`, o CLI regista um aviso e
-persiste o resultado corrigido. Uma proposta `true` nunca e removida.
+`needs_triage` e a proposta do LLM, sem recalculo em codigo: um `ticket_id`
+vazio (pedido de ticket novo) ou confianca baixa nao impoem triagem.
+Uma lista vazia e rejeitada pela validacao.
 Ambiguidade, complementaridade e suporte semantico nao sao comprovados por
 esta validacao estrutural; continuam sujeitos a revisao e experiencias.
 
