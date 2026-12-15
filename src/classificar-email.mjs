@@ -122,10 +122,26 @@ export function validarResultado(result, catalogos) {
     assert.ok(!vistos.has(chave), 'Candidato duplicado.');
     vistos.add(chave);
   }
-  const needsTriage = !result.ticket_id.trim()
-    || result.pares_candidatos[0].confidence_par < 0.85;
-  // A revisao semantica proposta pelo LLM nunca e removida pelas regras numericas.
-  return { ...result, needs_triage: result.needs_triage || needsTriage };
+  // ticket_id vazio e normal (pedido de abertura de ticket); so o par e obrigatorio.
+  // Limiares de confianca pertencem a decisao de atribuicao, nao a validacao.
+  return { ...result };
+}
+
+function motivoErro(etapa, error) {
+  if (etapa === 'resposta') {
+    if (error instanceof SyntaxError) return 'A resposta nao e JSON valido.';
+    if (error instanceof assert.AssertionError) {
+      // Mensagens de validacao sao texto proprio ou nomes de chaves; sem corpo do email.
+      return String(error.message).split('\n')[0].slice(0, 200);
+    }
+    return 'Erro inesperado ao validar a resposta.';
+  }
+  if (etapa === 'copilot') {
+    if (error && error.code === 'ETIMEDOUT') return 'Tempo limite excedido.';
+    if (error && typeof error.status === 'number') return `O Copilot terminou com codigo ${error.status}.`;
+    return 'Falha na chamada ao Copilot.';
+  }
+  return error instanceof SyntaxError ? 'O JSON do email e invalido.' : 'Formato de entrada inesperado.';
 }
 
 function chamarCopilot(prompt, temp) {
@@ -143,11 +159,7 @@ function chamarCopilot(prompt, temp) {
 
 function interpretarResposta(response, catalogos) {
   const result = JSON.parse(response.trim());
-  const validado = validarResultado(result, catalogos);
-  if (validado.needs_triage !== result.needs_triage) {
-    console.warn('Triagem obrigatoria pelas regras em codigo; proposta do LLM corrigida para true.');
-  }
-  return validado;
+  return validarResultado(result, catalogos);
 }
 
 export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM }) {
@@ -178,11 +190,12 @@ export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM 
         copilot: 'A chamada ao Copilot falhou ou excedeu o tempo limite.',
         resposta: 'O Copilot nao devolveu JSON valido ou a resposta nao cumpre o contrato v2.'
       };
+      const motivo = motivoErro(etapa, error);
       registo = {
         ficheiro, estado: 'erro',
-        erro: { etapa, tipo: error instanceof Error ? error.name : 'Erro', mensagem: mensagens[etapa] }
+        erro: { etapa, tipo: error instanceof Error ? error.name : 'Erro',         mensagem: mensagens[etapa], motivo }
       };
-      console.error(`Erro em ${ficheiro} (${etapa}): ${mensagens[etapa]}`);
+              console.error(`Erro em ${ficheiro} (${etapa}): ${motivo}`);
     }
     // Erros de persistencia interrompem o lote em vez de esconder a perda de resultados.
     writeFileSync(join(saida, ficheiro), JSON.stringify(registo, null, 2) + '\n');

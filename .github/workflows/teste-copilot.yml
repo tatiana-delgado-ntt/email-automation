@@ -69,6 +69,14 @@ jobs:
           EMAILS_TESTE: ${{ inputs.emails }}
         run: node src/classificar-email.mjs
 
+      - name: Simular atribuicao (nao escreve nos Excel)
+        if: ${{ always() && inputs.emails == 'pasta' }}
+        shell: bash
+        run: |
+          if [ -d "$RUNNER_TEMP/resultados-emails" ]; then
+            python src/atribuir.py "$RUNNER_TEMP/resultados-emails" "data/Ficheiros Excel/Matriz Skills.xlsx" "data/Ficheiros Excel/Tickets Table.xlsx" "$RUNNER_TEMP/atribuicoes"
+          fi
+
       - name: Disponibilizar resultado para download
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -78,5 +86,6 @@ jobs:
             ${{ runner.temp }}/resultado-copilot.json
             ${{ runner.temp }}/catalogos-classificacao.json
             ${{ runner.temp }}/resultados-emails/
+            ${{ runner.temp }}/atribuicoes/
           if-no-files-found: error
           retention-days: 7

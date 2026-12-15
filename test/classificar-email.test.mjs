@@ -125,21 +125,14 @@ test('valida tipos, confiancas e chaves exatas incluindo candidatos', () => {
   }, catalogos));
 });
 
-test('triagem calculada em codigo promove false e preserva revisao semantica', () => {
+test('triagem vem apenas do LLM: ticket_id vazio e confianca baixa nao a impoem', () => {
   for (const patch of [
     { ticket_id: '' },
-    { pares_candidatos: [{ ...candidato, confidence_par: 0.849 }] }
+    { pares_candidatos: [{ ...candidato, confidence_par: 0.1 }] }
   ]) {
-    assert.equal(validarResultado({ ...valido, ...patch }, catalogos).needs_triage, true);
+    assert.equal(validarResultado({ ...valido, ...patch }, catalogos).needs_triage, false);
   }
-  assert.equal(validarResultado({
-    ...valido, confidence_macro_categoria: 0.85, confidence_modulo: 0.85,
-    pares_candidatos: [{ ...candidato, confidence_par: 0.85 }]
-  }, catalogos).needs_triage, false);
   assert.equal(validarResultado({ ...valido, needs_triage: true }, catalogos).needs_triage, true);
-  assert.equal(validarResultado({
-    ...valido, confidence_macro_categoria: 0.2, confidence_modulo: 0.5
-  }, catalogos).needs_triage, false);
 });
 
 test('preserva limite de palavras e exclusao do ticket no resumo', () => {
@@ -182,7 +175,7 @@ test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e 
     for (const nome of ['a.json', 'f.json']) {
       const registo = JSON.parse(readFileSync(join(saida, nome), 'utf8'));
       assert.equal(registo.estado, 'ok');
-      assert.equal(registo.resultado.needs_triage, true);
+      assert.equal(registo.resultado.needs_triage, false);
     }
     for (const [nome, etapa] of [['b.json', 'entrada'], ['c.JSON', 'copilot'],
       ['d.json', 'entrada'], ['e.json', 'resposta']]) {
@@ -190,6 +183,8 @@ test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e 
       const registo = JSON.parse(texto);
       assert.equal(registo.estado, 'erro');
       assert.equal(registo.erro.etapa, etapa);
+      assert.ok(registo.erro.motivo);
+      if (nome === 'e.json') assert.match(registo.erro.motivo, /pares_candidatos/);
       assert.ok(!texto.includes('DADOS QUE NAO DEVEM'));
     }
   } finally {
