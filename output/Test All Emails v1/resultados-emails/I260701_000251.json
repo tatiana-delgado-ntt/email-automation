@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000251.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.8,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.6,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.45,
+        "evidence": "Falha na geração de fluxo para SAP a partir do Dynamics pode exigir análise de plugins, mas a causa não está demonstrada."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.3,
+        "evidence": "O pedido de contratação e os erros de integração em SAP podem relacionar-se com S4, mas o email não o confirma."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedidos submetidos em Dynamics não geram fluxo em SAP.",
+    "reason": "Integração Dynamics-SAP evidente, mas o email não indica o domínio específico nem a causa (os erros de integração estão só em imagens). Pares com baixa confiança e módulo plausível mas incerto. O identificador AG-... não está rotulado como ticket, pelo que ticket_id fica vazio."
+  }
+}

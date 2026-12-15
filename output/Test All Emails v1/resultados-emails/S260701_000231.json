@@ -1,0 +1,22 @@
+{
+  "ficheiro": "S260701_000231.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.7,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.3,
+        "evidence": "O pedido é alterar o estado de um contrato e de um ADP no Dynamics, mas o email não indica a entidade ou a causa técnica."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "R-7762484-Z2W0",
+    "summary": "Pedido de alteração do estado de contrato e ADP para integrado automaticamente",
+    "reason": "O pedido de alteração de dados é claro, mas o módulo não é identificável e o par da taxonomia é incerto, por falta de contexto sobre a integração ou o sistema envolvido. O identificador no assunto não está rotulado como ticket, mas é o único presente e foi usado como referência do pedido. A confiança do par é baixa, pelo que se propõe triagem."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260630_000514.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.3,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Frota + Electric EMSP + PIC",
+        "confidence_par": 0.3,
+        "evidence": "Pedido de ativação de CPE em integração, sem indicação clara do sistema envolvido; hipótese fraca."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.25,
+        "evidence": "Possível ligação a integração com sistema de backend, mas o email não o demonstra."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Ponto de entrega em integração não gera pedido de mudança de fornecedor",
+    "reason": "Sem ticket_id explícito. O email indica que a solicitação de mudança de fornecedor não é gerada enquanto o ponto está em integração, mas não identifica o sistema, o erro nem o fluxo. Macrocategoria, módulo e pares são hipóteses fracas e requerem triagem."
+  }
+}

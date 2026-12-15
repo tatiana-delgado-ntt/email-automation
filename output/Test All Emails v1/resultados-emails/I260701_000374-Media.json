@@ -1,0 +1,9 @@
+{
+  "ficheiro": "I260701_000374-Media.json",
+  "estado": "erro",
+  "erro": {
+    "etapa": "resposta",
+    "tipo": "AssertionError",
+    "mensagem": "O Copilot nao devolveu JSON valido ou a resposta nao cumpre o contrato v2."
+  }
+}
