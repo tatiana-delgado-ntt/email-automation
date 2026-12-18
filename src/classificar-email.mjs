@@ -306,7 +306,7 @@ function main() {
   assert.ok(['ficticio', 'pasta'].includes(modo), 'Modo de teste invalido.');
   if (modo === 'pasta') {
     const resumo = processarPasta({
-      pasta: join(root, 'data', 'Emails JSONs'), saida: join(temp, 'resultados-emails'),
+      pasta: process.env.EMAILS_PASTA || join(root, 'data', 'Emails JSONs'), saida: join(temp, 'resultados-emails'),
       instrucoes, catalogos, chamarLLM: (prompt) => chamarCopilot(prompt, temp)
     });
     if (resumo.erros > 0) process.exitCode = 1;

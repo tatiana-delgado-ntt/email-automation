@@ -108,6 +108,11 @@ def main() -> None:
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(state, indent=2, sort_keys=True), encoding="utf-8")
 
+    github_output = os.environ.get("GITHUB_OUTPUT")
+    if github_output:
+        with open(github_output, "a", encoding="utf-8") as f:
+            f.write(f"novos={len(messages)}\n")
+
 
 if __name__ == "__main__":
     main()
