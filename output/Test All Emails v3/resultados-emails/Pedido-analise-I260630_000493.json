@@ -1,0 +1,34 @@
+{
+  "ficheiro": "Pedido-analise-I260630_000493.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.5,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.35,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.6,
+        "evidence": "O assunto indica contratação G&P B2C e o erro ocorre na criação de um contrato em Dynamics."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.3,
+        "evidence": "O erro na criação do contrato, com registo criado sem produtos, pode justificar análise de lógica no servidor; a causa não está demonstrada."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Erro ao criar contrato G&P B2C em Dynamics; contrato ficou sem produtos.",
+    "reason": "O fluxo G&P B2C é claro, mas o módulo é incerto, por isso a confiança é baixa. O segundo par é uma alternativa para investigar a causa. Não há ticket existente identificado; o identificador do contrato não é um ticket."
+  },
+  "tentativas": [
+    {
+      "numero": 1,
+      "estado": "ok"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000251.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.8,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.55,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.4,
+        "evidence": "Pedidos de contratação em Dynamics não geram fluxo em SAP e há erros de integração, pelo que a área de integração com S4 pode ser relevante, sem causa confirmada."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.3,
+        "evidence": "A falha na geração de fluxo após submissão em Dynamics pode envolver lógica de servidor, mas o email não demonstra essa causa."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "confidence_par": 0.25,
+        "evidence": "Os pedidos de entrada direta e mudança de COM com mudança de titularidade sugerem um contexto de gás e eletricidade, mas o segmento B2B não é explícito."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Pedidos submetidos em Dynamics não geram fluxo em SAP; erros de integração.",
+    "reason": "A macrocategoria resulta do sintoma de falha de integração Dynamics-SAP. O módulo Integrações é plausível, mas o contexto de negócio não é totalmente claro. Os pares são alternativas de investigação com baixa confiança, porque o email não identifica a causa nem o segmento exato. O email não indica um ticket existente."
+  },
+  "tentativas": [
+    {
+      "numero": 1,
+      "estado": "ok"
+    }
+  ]
+}
