@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260630_000514.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.3,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Galp +  WMCard",
+        "confidence_par": 0.2,
+        "evidence": "Ativação de um CPE de eletricidade (Power) que não gera o pedido de mudança de fornecedor; a competência é incerta."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.15,
+        "evidence": "O estado 'em integração' pode apontar para uma integração com o sistema de back-office, o que o email não confirma."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "CPE em integração não gera pedido de mudança de fornecedor",
+    "reason": "O email não identifica o sistema de destino da integração nem a causa da falha. O módulo e a macrocategoria são hipóteses fracas, e as competências da taxonomia não correspondem claramente ao pedido. Por isso é proposta triagem."
+  }
+}

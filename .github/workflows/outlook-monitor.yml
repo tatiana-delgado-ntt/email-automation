@@ -1,10 +1,22 @@
 name: Check Outlook
 
 on:
+  schedule:
+    - cron: "3-58/5 * * * *"
   workflow_dispatch:
+    inputs:
+      lookback_minutes:
+        description: "Ler emails recebidos nos últimos N minutos"
+        required: false
+        default: "30"
 
 permissions:
-  contents: read
+  id-token: write
+  contents: write
+
+concurrency:
+  group: outlook-monitor
+  cancel-in-progress: false
 
 jobs:
   check-email:
@@ -14,18 +26,52 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Prepare state branch
+        run: |
+          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
+            git fetch origin state
+            git worktree add state origin/state
+            git -C state checkout -B state origin/state
+          else
+            git worktree add --orphan -b state state
+          fi
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install msal requests
+        run: pip install requests
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
 
       - name: Check Outlook
         run: python check-outlook.py
         env:
-          MS_TENANT_ID: ${{ vars.MS_TENANT_ID }}
-          MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
-          OUTLOOK_USER: ${{ vars.OUTLOOK_USER }}
-          MS_CLIENT_SECRET: ${{ secrets.MS_CLIENT_SECRET }}
+          MAILBOX_ADDRESS: ${{ vars.MAILBOX_ADDRESS }}
+          LOOKBACK_MINUTES: ${{ inputs.lookback_minutes }}
+
+      - name: Save state
+        run: |
+          cd state
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add processed.json
+            git commit -m "chore: update processed emails state"
+            git push origin state
+          fi
+
+      - name: Upload emails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emails-detetados
+          path: output/emails-detetados/
+          if-no-files-found: ignore

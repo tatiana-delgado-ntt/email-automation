@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000169.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração Dynamics/Apttus",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.45,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "confidence_par": 0.3,
+        "evidence": "Os ADPs de energia (power e gás) ficam pendentes de validação apesar de o contrato estar integrado; a competência G&P B2B é uma hipótese, sem confirmação no email."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.2,
+        "evidence": "O estado dos ADPs pode depender de configuração ou de processo, mas o email não demonstra a causa."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "ADPs pendentes de validação apesar de contrato integrado com legitimidade validada",
+    "reason": "O email descreve o sintoma, mas não indica o sistema nem a causa. Não é possível distinguir o enquadramento principal das alternativas, por isso a confiança é baixa e propõe-se triagem. Macrocategoria e módulo são hipóteses.}"
+  }
+}

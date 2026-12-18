@@ -1,0 +1,10 @@
+{
+  "ficheiro": "Pedido-analise-I260630_000493.json",
+  "estado": "erro",
+  "erro": {
+    "etapa": "resposta",
+    "tipo": "AssertionError",
+    "mensagem": "O Copilot nao devolveu JSON valido ou a resposta nao cumpre o contrato v2.",
+    "motivo": "Resumo invalido: 13 palavras; esperado: 1 a 12."
+  }
+}

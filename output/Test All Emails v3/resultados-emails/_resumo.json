@@ -1,0 +1,75 @@
+{
+  "total": 17,
+  "sucessos": 17,
+  "erros": 0,
+  "ficheiros": [
+    {
+      "ficheiro": "Pedido-analise-I260313_000399.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260630_000493.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260630_000514.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260630_000555-anexo.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000169.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000185.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000206.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000246-Baixa.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000246-Media.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000251.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000374-Baixa.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000374-Media.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000406.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "Pedido-analise-I260701_000412.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "S260701_000083.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "S260701_000231.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "S260701_000253.json",
+      "estado": "ok"
+    }
+  ]
+}

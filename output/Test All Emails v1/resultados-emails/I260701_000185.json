@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000185.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.35,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.5,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Frota + Electric EMSP + PIC",
+        "confidence_par": 0.3,
+        "evidence": "Erro de integração de contrato sobre Ponto de Entrega pode envolver este fluxo, mas o email não identifica o produto."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "A regra que bloqueia pedido ativo duplicado pode estar em lógica de servidor, mas o email não demonstra essa causa."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "R-7683343-C3C5",
+    "summary": "Contrato integrado não gera OS por pedido ativo existente",
+    "reason": "O contrato integrado automaticamente não gera OS, com erro de pedido ativo no ponto de entrega. O sistema de origem da integração, a macrocategoria e a competência não são claros. O ticket_id foi assumido pelo formato no assunto, mas não está rotulado. Confiança baixa nos pares, por isso requer triagem."
+  }
+}

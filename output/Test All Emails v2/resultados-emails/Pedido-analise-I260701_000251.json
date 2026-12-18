@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000251.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.8,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.55,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.3,
+        "evidence": "O pedido não gera fluxo em SAP, mas o email não demonstra a causa nem indica o segmento de negócio; esta competência é apenas a mais próxima da integração com SAP."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "Os erros de integração em SAP poderão ter origem em lógica do Dynamics, mas isso não está demonstrado no email."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedidos submetidos em Dynamics não geram fluxo em SAP",
+    "reason": "A integração Dynamics-SAP está claramente em causa, mas o email não indica o segmento de negócio nem a causa. A TAXONOMIA não tem uma competência específica para integrações SAP, por isso os pares são pouco sustentados e a escolha entre eles é ambígua. O módulo Integrações é plausível, mas sem certeza. O identificador AG-... não está rotulado como ticket, pelo que ticket_id fica vazio."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260630_000555-anexo.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.35,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.55,
+        "evidence": "O pedido refere contratação G&P B2C com erro na criação do contrato, sem produtos de eletricidade e gás associados."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "O erro na oportunidade durante a criação do contrato pode envolver lógica de servidor, mas o email não demonstra essa causa."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Erro na criação de contrato G&P B2C sem produtos associados",
+    "reason": "O assunto aponta para G&P B2C, mas o módulo e a macrocategoria são pouco sustentados, pois o email não indica mensagem de erro nem a causa. O AG-260630-3294351 é um número de contrato e não um ticket, por isso ticket_id fica vazio."
+  }
+}

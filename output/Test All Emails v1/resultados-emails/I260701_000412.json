@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000412.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração SAP",
+    "confidence_macro_categoria": 0.7,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.6,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Frota + Electric EMSP + PIC",
+        "confidence_par": 0.3,
+        "evidence": "A integração Dynamics-SAP falhou na atualização do responsável de vendas, mas o email não demonstra o fluxo de negócio nem a causa."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.25,
+        "evidence": "O pedido envolve a Área de Vendas em SAP, mas o email não indica a linha de negócio, por isso a ligação com S4 é incerta."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Integração Dynamics-SAP falhou; pedido de correção manual do responsável de vendas.",
+    "reason": "O pedido é claro (correção manual em SAP após falha da integração), mas a TAXONOMIA não tem competência SAP ou integração diretamente aplicável. Os pares propostos têm baixa confiança e são ambíguos. O email não tem identificador de ticket, pelo que é necessária triagem."
+  }
+}

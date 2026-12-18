@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000246-Media.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.55,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.4,
+        "evidence": "Erro ao criar contrato EuSouOneGalp a partir de oportunidade em Dynamics; a associação ao produto B2C é incerta."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.3,
+        "evidence": "O erro na criação do contrato pode envolver lógica de servidor, mas o anexo com a mensagem não está disponível."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Erro ao criar contrato EuSouOneGalp a partir de oportunidade em Dynamics",
+    "reason": "O email não tem identificador de ticket e a mensagem de erro está só em anexo, não visível. A causa não está demonstrada; macrocategoria, módulo e par são hipóteses com ambiguidade, por isso é proposta triagem."
+  }
+}

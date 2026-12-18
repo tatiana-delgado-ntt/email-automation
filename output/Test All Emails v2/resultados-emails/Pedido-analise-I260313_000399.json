@@ -1,0 +1,34 @@
+{
+  "ficheiro": "Pedido-analise-I260313_000399.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Correção",
+    "confidence_macro_categoria": 0.55,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.6,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.5,
+        "evidence": "A obrigatoriedade de um campo na criação de casos é tipicamente uma configuração de formulário, mas a causa não está demonstrada."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Javascript - Análise",
+        "confidence_par": 0.3,
+        "evidence": "A obrigatoriedade pode ser controlada por lógica de formulário em JavaScript, hipótese não confirmada pelo email."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.2,
+        "evidence": "Poderá existir validação server-side a investigar, sem evidência no email."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Campo produto & serviço deixou de ser obrigatório na criação de casos",
+    "reason": "Pedido de reposição da obrigatoriedade do campo (CR-457) no Dynamics Sales, após correção prometida no CR-1589. O incidente referido não é um ticket novo identificado como o atual, pelo que ticket_id fica vazio. A causa não é demonstrada; a competência principal é uma proposta, com ambiguidade entre configuração de formulário, JavaScript e plugins. A macrocategoria é incerta (poderia ser Bug do sistema ou Erro de processo)."
+  }
+}

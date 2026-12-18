@@ -1,0 +1,22 @@
+{
+  "ficheiro": "S260701_000253.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.85,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.5,
+        "evidence": "O pedido é corrigir um campo (CIF) numa ficha de cliente no Dynamics 365, o que pode exigir alteração de dados ou configuração, sem causa demonstrada."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedido de correção do CIF na ficha de cliente Dynamics",
+    "reason": "O pedido de alteração de dados é claro, mas não há ticket_id rotulado. O módulo é incerto, pois a conta é um formulário de venda. Nenhuma competência da taxonomia corresponde diretamente a correções pontuais de dados, por isso o par é pouco sustentado."
+  }
+}

@@ -1,0 +1,817 @@
+[
+  {
+    "ficheiro": "Pedido-analise-I260313_000399.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Helena Pires",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Débora Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "João Cunha",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Miguel Martins",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      }
+    ],
+    "escolhido": "Helena Pires",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000493.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000514.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "peso": 0.6
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "peso": 0.4
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3,
+          2
+        ],
+        "score": 2.6,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 1, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260630_000555-anexo.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      }
+    ],
+    "escolhido": "Tomás Miranda",
+    "motivo": "Carga 0, score 3.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000169.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      }
+    ],
+    "escolhido": "Marta Raeiro",
+    "motivo": "Carga 0, score 3.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000185.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "peso": 0.636
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Frota + Electric EMSP + PIC",
+        "peso": 0.364
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.364,
+        "carga": 0
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4,
+          1
+        ],
+        "score": 2.909,
+        "carga": 0
+      },
+      {
+        "pessoa": "Vital Gonçalves",
+        "niveis": [
+          3,
+          0
+        ],
+        "score": 1.909,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 2, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000206.json",
+    "estado": "triagem",
+    "motivo": "Confianca do 1o par abaixo de 0.3."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000246-Baixa.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "peso": 0.571
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 0.429
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4,
+          1
+        ],
+        "score": 2.714,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3,
+          1
+        ],
+        "score": 2.143,
+        "carga": 0
+      },
+      {
+        "pessoa": "Vital Gonçalves",
+        "niveis": [
+          3,
+          0
+        ],
+        "score": 1.714,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 3
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 3, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000246-Media.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "peso": 0.533
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 0.467
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3,
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Vital Gonçalves",
+        "niveis": [
+          3,
+          2
+        ],
+        "score": 2.533,
+        "carga": 0
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          3
+        ],
+        "score": 3.533,
+        "carga": 4
+      }
+    ],
+    "escolhido": "Sandra Silva",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000251.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "peso": 0.571
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "peso": 0.429
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3,
+          2
+        ],
+        "score": 2.571,
+        "carga": 1
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 4
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 4, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000374-Baixa.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "peso": 0.6
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 0.4
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.4,
+        "carga": 1
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.4,
+        "carga": 1
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          3
+        ],
+        "score": 3.6,
+        "carga": 5
+      }
+    ],
+    "escolhido": "Marta Raeiro",
+    "motivo": "Carga 1, score 3.4."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000374-Media.json",
+    "estado": "triagem",
+    "motivo": "Confianca do 1o par abaixo de 0.3."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000406.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Salesforce",
+        "competencia": "Fluxos Propostas / Carrinho",
+        "peso": 0.636
+      },
+      {
+        "dominio": "Salesforce",
+        "competencia": "Propostas Colaborativas / Customizadas",
+        "peso": 0.364
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Vital Gonçalves",
+        "niveis": [
+          4,
+          4
+        ],
+        "score": 4.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Hugo Silva",
+        "niveis": [
+          3,
+          2
+        ],
+        "score": 2.636,
+        "carga": 0
+      }
+    ],
+    "escolhido": "Vital Gonçalves",
+    "motivo": "Carga 0, score 4.0."
+  },
+  {
+    "ficheiro": "Pedido-analise-I260701_000412.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "peso": 0.636
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Galp +  WMCard",
+        "peso": 0.364
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.364,
+        "carga": 2
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          2
+        ],
+        "score": 3.273,
+        "carga": 5
+      }
+    ],
+    "escolhido": "Marta Raeiro",
+    "motivo": "Carga 2, score 3.364."
+  },
+  {
+    "ficheiro": "S260701_000083.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 0.6
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "peso": 0.4
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3,
+          2
+        ],
+        "score": 2.6,
+        "carga": 0
+      },
+      {
+        "pessoa": "Débora Gomes",
+        "niveis": [
+          3,
+          0
+        ],
+        "score": 1.8,
+        "carga": 0
+      },
+      {
+        "pessoa": "João Cunha",
+        "niveis": [
+          3,
+          0
+        ],
+        "score": 1.8,
+        "carga": 0
+      },
+      {
+        "pessoa": "Helena Pires",
+        "niveis": [
+          4,
+          2
+        ],
+        "score": 3.2,
+        "carga": 1
+      },
+      {
+        "pessoa": "Miguel Martins",
+        "niveis": [
+          4,
+          0
+        ],
+        "score": 2.4,
+        "carga": 1
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4,
+          0
+        ],
+        "score": 2.4,
+        "carga": 1
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          4,
+          0
+        ],
+        "score": 2.4,
+        "carga": 1
+      },
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          4,
+          3
+        ],
+        "score": 3.6,
+        "carga": 3
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.4,
+        "carga": 5
+      }
+    ],
+    "escolhido": "Helena Pires",
+    "motivo": "Carga 1, score 3.2."
+  },
+  {
+    "ficheiro": "S260701_000231.json",
+    "estado": "sugerida",
+    "regra": "multi-par: score ponderado, margem, menor carga",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "peso": 0.545
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 0.455
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.455,
+        "carga": 1
+      },
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          3,
+          4
+        ],
+        "score": 3.455,
+        "carga": 3
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4,
+          3
+        ],
+        "score": 3.545,
+        "carga": 5
+      }
+    ],
+    "escolhido": "Tomás Miranda",
+    "motivo": "Carga 1, score 3.455."
+  },
+  {
+    "ficheiro": "S260701_000253.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Débora Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "João Cunha",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Rafael Pereira",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 0
+      },
+      {
+        "pessoa": "Miguel Martins",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "Sandra Silva",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "Helena Pires",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      },
+      {
+        "pessoa": "Marta Raeiro",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 3
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 5
+      }
+    ],
+    "escolhido": "Débora Gomes",
+    "motivo": "Carga 0, score 3.0."
+  }
+]

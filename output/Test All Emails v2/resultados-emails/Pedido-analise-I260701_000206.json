@@ -1,0 +1,10 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000206.json",
+  "estado": "erro",
+  "erro": {
+    "etapa": "resposta",
+    "tipo": "AssertionError",
+    "mensagem": "O Copilot nao devolveu JSON valido ou a resposta nao cumpre o contrato v2.",
+    "motivo": "Expected values to be strictly deep-equal:"
+  }
+}

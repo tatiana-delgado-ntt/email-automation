@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000406.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "",
+    "confidence_macro_categoria": 0,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Salesforce",
+        "competencia": "Fluxos Propostas / Carrinho",
+        "confidence_par": 0.3,
+        "evidence": "O contrato com prefixo AG parece ligado ao fluxo comercial Apttus/Salesforce, mas o email não confirma o sistema nem a causa."
+      },
+      {
+        "dominio": "Salesforce",
+        "competencia": "Propostas Colaborativas / Customizadas",
+        "confidence_par": 0.2,
+        "evidence": "Possível relação com o ciclo de vida de propostas ou contratos, sem evidência direta no email."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Contrato parado no estado Em integração, cliente a reclamar",
+    "reason": "O email não indica o sistema, a integração em causa nem uma causa demonstrada, e não tem identificador de ticket (o número AG é de contrato). Macrocategoria e módulo ficam vazios por falta de evidência. Os pares são apenas hipóteses de baixa confiança e exigem triagem."
+  }
+}

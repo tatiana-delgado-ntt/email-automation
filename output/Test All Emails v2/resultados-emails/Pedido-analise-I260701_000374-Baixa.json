@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000374-Baixa.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.3,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2B",
+        "confidence_par": 0.3,
+        "evidence": "O pedido refere um contrato de eletricidade e a rescisão de gás natural, mas o email não indica o segmento (B2B ou B2C)."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.25,
+        "evidence": "Se o cliente for particular, a rescisão do gás natural poderia enquadrar-se aqui; o email não permite confirmar."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedido de rescisão de gás natural não assumida num contrato de renovação",
+    "reason": "O pedido é compreensível: o sistema terá tratado o contrato como aquisição em vez de renovação e não gerou a solicitação de rescisão do gás natural. O email não indica o segmento do cliente nem a causa, por isso o par é ambíguo e a macrocategoria e o módulo têm confiança baixa. Não há ticket existente identificado, pois o AG-... é um identificador de contrato."
+  }
+}

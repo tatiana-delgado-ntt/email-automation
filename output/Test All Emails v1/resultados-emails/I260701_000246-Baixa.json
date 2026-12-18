@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260701_000246-Baixa.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Erro de processo",
+    "confidence_macro_categoria": 0.3,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.35,
+        "evidence": "O erro surge ao criar contrato no fim da oportunidade em Dynamics; o anexo não está disponível, pelo que a causa é incerta e pode estar nos processos ou formulários."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.25,
+        "evidence": "Um erro na criação do contrato pode dever-se a lógica de servidor, mas o email não o demonstra."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Erro ao criar contrato EuSouOneGalp a partir de oportunidade Dynamics",
+    "reason": "Não há identificador de ticket. O erro está apenas num anexo não visível, por isso a causa, o módulo e a competência não são sustentados. Macrocategoria e pares são hipóteses de baixa confiança; é necessária triagem."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "ficheiro": "I260701_000374-Baixa.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.3,
+        "evidence": "O pedido refere um processo de rescisão não gerado automaticamente, o que pode envolver configuração ou fluxo de processo, mas a causa não está demonstrada."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedido de rescisão de contrato de gás natural não gerada automaticamente",
+    "reason": "O email pede a rescisão manual do gás natural porque o sistema tratou o contrato de eletricidade como aquisição e não criou a solicitação de rescisão. Não indica o sistema envolvido nem a causa, por isso o módulo fica vazio e o par da taxonomia é fraco. Também não há identificador de ticket rotulado (o AG-... é de contrato). Requer triagem."
+  }
+}

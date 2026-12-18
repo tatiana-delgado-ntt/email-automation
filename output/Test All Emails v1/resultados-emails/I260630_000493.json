@@ -1,0 +1,28 @@
+{
+  "ficheiro": "I260630_000493.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.5,
+    "modulo": "Sales (Core)",
+    "confidence_modulo": 0.35,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.55,
+        "evidence": "O assunto indica contratação G&P B2C e o erro ocorre na criação de contrato em Dynamics, mas a causa não está demonstrada."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.3,
+        "evidence": "O erro na criação do contrato pode envolver lógica de servidor, mas o email não demonstra essa causa."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Erro na criação de contrato em Dynamics, contrato sem produtos associados.",
+    "reason": "Não há identificador de ticket explícito (o AG-... é um contrato). Macrocategoria e módulo são ambíguos, sem mensagem de erro detalhada. O primeiro par tem confiança inferior a 0.85."
+  }
+}

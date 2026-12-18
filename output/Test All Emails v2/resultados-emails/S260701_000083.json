@@ -1,0 +1,22 @@
+{
+  "ficheiro": "S260701_000083.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.5,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.2,
+        "evidence": "O pedido de inativação de um contrato em Dynamics pode corresponder a uma alteração de dados, mas o email não indica a competência exata."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Pedido de inativação de contrato e de cliente inativo em SAP-ISU",
+    "reason": "O email pede a inativação de um contrato e a marcação do cliente como inativo em SAP-ISU, mas não indica o módulo nem o mecanismo envolvido. O identificador R-7531005-Y3R0 no assunto não está rotulado como ticket, por isso ticket_id fica vazio. Não há evidência para escolher um módulo ou uma competência com fiabilidade, pelo que o par proposto tem confiança baixa e recomenda-se triagem. A inativação em SAP-ISU pode ser um trabalho independente da alteração no Dynamics."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000406.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração Apttus",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "Apttus",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Salesforce",
+        "competencia": "Fluxos Propostas / Carrinho",
+        "confidence_par": 0.25,
+        "evidence": "Um contrato preso no estado \"Em integração\" pode estar ligado ao fluxo de propostas/contratos, mas o email não indica a causa."
+      },
+      {
+        "dominio": "Salesforce",
+        "competencia": "Clicks",
+        "confidence_par": 0.2,
+        "evidence": "A análise do estado do contrato pode exigir verificação de configuração Salesforce, sem evidência concreta no email."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Contrato preso no estado Em integração, cliente a reclamar",
+    "reason": "O email não indica o sistema de origem, o destino da integração nem a mensagem de erro. Apttus/Salesforce é plausível pelo formato do identificador do contrato, mas não está demonstrado. Não é possível distinguir com fiabilidade a competência principal das alternativas, por isso sugere-se triagem."
+  }
+}

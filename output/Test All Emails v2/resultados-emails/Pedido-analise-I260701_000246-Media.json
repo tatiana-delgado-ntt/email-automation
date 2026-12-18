@@ -1,0 +1,28 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000246-Media.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Bug do sistema",
+    "confidence_macro_categoria": 0.4,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "confidence_par": 0.25,
+        "evidence": "Erro ao criar contrato EuSouOneGalp a partir de oportunidade em Dynamics; o enquadramento exato não é demonstrado."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Plugins - Análise",
+        "confidence_par": 0.2,
+        "evidence": "A falha na criação do contrato pode dever-se a lógica server-side, mas o anexo com o erro não está disponível."
+      }
+    ],
+    "needs_triage": true,
+    "ticket_id": "",
+    "summary": "Erro ao criar contrato EuSouOneGalp em Dynamics",
+    "reason": "O email descreve o sintoma (erro na criação do contrato após a oportunidade), mas a mensagem de erro está só no anexo, que não é visível. A causa não é demonstrada. Macrocategoria sugerida com baixa confiança. Não há evidência suficiente para escolher um módulo. Os pares são hipóteses de investigação e há ambiguidade não resolvida entre eles."
+  }
+}

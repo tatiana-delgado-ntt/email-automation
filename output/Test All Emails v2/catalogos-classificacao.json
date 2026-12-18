@@ -1,0 +1,281 @@
+{
+  "macro_categorias": [
+    "Acessos Apttus",
+    "Acessos Dynamics",
+    "Alarmística",
+    "Alteração de dados",
+    "App para Outlook",
+    "Atualização de minuta",
+    "Bloqueio de faturas",
+    "Bug do sistema",
+    "Configuração",
+    "Correção",
+    "Crédito e Risco (C&R)",
+    "Criação de contas QUA",
+    "Criação de dados",
+    "Delegacia de Competências",
+    "Envio de e-mails",
+    "Erro de processo",
+    "Erro de utilização",
+    "Extração de dados",
+    "Faturas",
+    "Fora de âmbito",
+    "Impacto direto deploy",
+    "Integração Adobe",
+    "Integração Apttus",
+    "Integração Arpu",
+    "Integração BillUp",
+    "Integração Dynamics/Apttus",
+    "Integração EMSP",
+    "Integração FrotaCorporate",
+    "Integração GoContact",
+    "Integração Kofax",
+    "Integração Mundo Galp",
+    "Integração myBusiness",
+    "Integração Open",
+    "Integração Portal",
+    "Integração SAP",
+    "Integração Ulysses",
+    "Integração WM Card",
+    "Knowledge base",
+    "Lentidão Dynamics",
+    "Monitorização",
+    "N/A",
+    "Novo requisito",
+    "Pay&Go",
+    "Pedido de Informação",
+    "PowerBI",
+    "Proposta Apttus",
+    "Proposta Dynamics",
+    "Remoção de dados",
+    "Sincronização emails",
+    "Sincronização mailbox",
+    "Visibilidade de dados",
+    "X-Author",
+    "Continuous Supply"
+  ],
+  "modulos": [
+    "Apttus",
+    "ARPU",
+    "B2B Extension",
+    "Bill Up Wave 1",
+    "Bill Up Wave 2",
+    "Bill Up Wave 3&4",
+    "Crédito e Risco",
+    "Customer Insights",
+    "Descomissionamento",
+    "Energy Management",
+    "GalpisWin",
+    "Integrações",
+    "Knowledge Base",
+    "Loyalty",
+    "Mandatos SEPA",
+    "Mobile Operator",
+    "N/A",
+    "NMG & Loyalty",
+    "Outros",
+    "Paygo",
+    "Sales (Core)",
+    "Service (Core)",
+    "Transversal",
+    "CUR"
+  ],
+  "pares": [
+    {
+      "dominio": "Deploys&Prev",
+      "competencia": "Deployments Dynamics - QUA + PRD"
+    },
+    {
+      "dominio": "Deploys&Prev",
+      "competencia": "Deployments Salesforce Conga - DEV + QUA"
+    },
+    {
+      "dominio": "Deploys&Prev",
+      "competencia": "Deployments Salesforce Conga - PRD"
+    },
+    {
+      "dominio": "Deploys&Prev",
+      "competencia": "Prevenção"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Acessos (incl. app users)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "App Loyalty"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "App Outlook / Mailboxes"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Console Apps (desenvolver + correr)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Copilot Studio"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Credit & Risk"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Customer Insights"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Data Import Excel"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Filas (ativar, inativar, criar)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Frota + Electric EMSP + PIC"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Frota - WMCard"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "G&P B2B"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "G&P B2C / Continente Mundo Galp"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "GPL B2B"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "GPL B2C (Billup)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Galp +  WMCard"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "GalpisWin"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Governance (Bus, Teams)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Javascript - Análise"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Javascript - Desenvolvimento"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Knowledge Articles"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Mandatos SEPA"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Mobile Operator"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Oil, lubs, aviação, Marinha - S4"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Plugins - Análise"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Plugins - Desenvolvimento"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Routing Rules (custom galp)"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Sharepoint"
+    },
+    {
+      "dominio": "Dynamics365",
+      "competencia": "Synapse Link"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "ADENE"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Acessos"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Aprovações / Política Comercial"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "CRUD Produtos"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Clicks"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Credit & Risk"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Deploys"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Fast Track"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Fluxos Propostas / Carrinho"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Forms Customização"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Governance (storage, licenças)"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Propostas Colaborativas / Customizadas"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "Propostas Grupo"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "X-Author - Excel"
+    },
+    {
+      "dominio": "Salesforce",
+      "competencia": "X-Author - Word Minutas"
+    }
+  ]
+}

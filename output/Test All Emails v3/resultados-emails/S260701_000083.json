@@ -1,0 +1,34 @@
+{
+  "ficheiro": "S260701_000083.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Alteração de dados",
+    "confidence_macro_categoria": 0.55,
+    "modulo": "",
+    "confidence_modulo": 0,
+    "pares_candidatos": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.3,
+        "evidence": "Pedido de inativação de um contrato no Dynamics pode exigir alteração de dados ou configuração, mas o email não especifica a entidade nem o produto."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Oil, lubs, aviação, Marinha - S4",
+        "confidence_par": 0.2,
+        "evidence": "A referência a sap-isu sugere sistema SAP, mas o email não indica o segmento de negócio; alternativa pouco sustentada."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Pedido de inativação de contrato e do cliente em sap-isu.",
+    "reason": "O pedido é compreensível (inativar contrato e cliente em sap-isu), mas não identifica o produto nem o segmento. Os dados não permitem escolher um módulo. Os pares são alternativas com baixa confiança. O identificador no assunto não está rotulado como ticket, por isso fica vazio."
+  },
+  "tentativas": [
+    {
+      "numero": 1,
+      "estado": "ok"
+    }
+  ]
+}

@@ -1,7 +1,16 @@
-name: Teste Copilot - email ficticio
+name: Teste Copilot - emails
 
 on:
   workflow_dispatch:
+    inputs:
+      emails:
+        description: "Emails a testar: pasta = todos os JSON em data/Emails JSONs"
+        type: choice
+        options:
+          - pasta
+          - ficticio
+        default: pasta
+        required: true
 
 permissions:
   contents: read
@@ -10,7 +19,7 @@ permissions:
 jobs:
   teste-copilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 90
 
     steps:
       - name: Checkout dos ficheiros de classificacao
@@ -19,6 +28,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /data/email-ficticio-action.json
+            /data/Emails JSONs/
             /data/Ficheiros Excel/Matriz Skills.xlsx
             /data/Ficheiros Excel/Tickets Table.xlsx
             /prompts/prompt-classificar-ticket-v2.txt
@@ -53,17 +63,40 @@ jobs:
       - name: Validar montagem do prompt e contrato v2
         run: node --test test/classificar-email.test.mjs
 
-      - name: Interpretar email e validar resposta
+      - name: Interpretar emails, validar e tentar uma correcao se necessario
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          EMAILS_TESTE: ${{ inputs.emails }}
         run: node src/classificar-email.mjs
 
+      - name: Simular atribuicao (nao escreve nos Excel)
+        if: ${{ always() && inputs.emails == 'pasta' }}
+        shell: bash
+        run: |
+          if [ -d "$RUNNER_TEMP/resultados-emails" ]; then
+            python src/atribuir.py "$RUNNER_TEMP/resultados-emails" "data/Ficheiros Excel/Matriz Skills.xlsx" "data/Ficheiros Excel/Tickets Table.xlsx" "$RUNNER_TEMP/atribuicoes"
+          fi
+
+      - name: Atualizar copia da Tickets Table (nao altera o ficheiro do repositorio)
+        if: ${{ always() && inputs.emails == 'pasta' }}
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" ]; then
+            python src/atualizar_tickets.py "data/Emails JSONs" "$RUNNER_TEMP/resultados-emails" "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" "data/Ficheiros Excel/Tickets Table.xlsx" "$RUNNER_TEMP/tickets-atualizado"
+          fi
+
       - name: Disponibilizar resultado para download
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: resultado-copilot
           path: |
             ${{ runner.temp }}/resultado-copilot.json
+            ${{ runner.temp }}/resultado-copilot-tentativas.json
+            ${{ runner.temp }}/resultados-finais.json
             ${{ runner.temp }}/catalogos-classificacao.json
+            ${{ runner.temp }}/resultados-emails/
+            ${{ runner.temp }}/atribuicoes/
+            ${{ runner.temp }}/tickets-atualizado/
           if-no-files-found: error
           retention-days: 7

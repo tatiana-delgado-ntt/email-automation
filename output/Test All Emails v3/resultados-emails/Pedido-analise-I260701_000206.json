@@ -1,0 +1,34 @@
+{
+  "ficheiro": "Pedido-analise-I260701_000206.json",
+  "estado": "ok",
+  "resultado": {
+    "macro_categoria": "Integração Apttus",
+    "confidence_macro_categoria": 0.35,
+    "modulo": "Integrações",
+    "confidence_modulo": 0.4,
+    "pares_candidatos": [
+      {
+        "dominio": "Salesforce",
+        "competencia": "Fluxos Propostas / Carrinho",
+        "confidence_par": 0.25,
+        "evidence": "O pedido refere a integração de um contrato; pode estar ligado a fluxos de propostas ou contratos, mas o email não o confirma."
+      },
+      {
+        "dominio": "Dynamics365",
+        "competencia": "Configs Básicas (vistas, tabelas, forms, BPF)",
+        "confidence_par": 0.2,
+        "evidence": "A indicação de que o cliente não tem serviços ativos pode exigir verificação de dados e configuração no Dynamics, sem causa demonstrada."
+      }
+    ],
+    "needs_triage": false,
+    "ticket_id": "",
+    "summary": "Pedido de ajuda na integração de um contrato; cliente sem serviços ativos.",
+    "reason": "O email é curto e não indica o sistema de origem nem o de destino da integração. A macrocategoria, o módulo e os pares são hipóteses fracas e alternativas entre si. A referência a um contrato aponta, com pouca certeza, para Apttus/Salesforce. O identificador AG-... é de um contrato e não de um ticket."
+  },
+  "tentativas": [
+    {
+      "numero": 1,
+      "estado": "ok"
+    }
+  ]
+}
