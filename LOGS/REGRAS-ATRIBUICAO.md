@@ -78,10 +78,18 @@ Se o `ticket_id` já existe na `Tickets Table`, o **Responsável é preservado**
 a decisão fica registada como informativa (`ticket_existente`), sem reatribuir
 e sem aumentar a carga.
 
+## 6b. Emails duplicados (mesma execução)
+
+O classificador calcula um hash SHA-256 do assunto e corpo normalizados
+(minúsculas, espaços colapsados). Só o hash é guardado, nunca o texto. O 2.º email
+igual fica com estado `duplicado` (`duplicado_de` indica o ficheiro original), não
+chama o LLM e, na atribuição, não gera nova sugestão nem aumenta a carga.
+Não deteta duplicados entre execuções diferentes.
+
 ## 7. Saída
 
 `_atribuicoes.json`: por email, estado (`sugerida`, `triagem`,
-`sem_candidatos`, `sem_classificacao`), pares usados e pesos, candidatos com
+`sem_candidatos`, `sem_classificacao`, `duplicado`), pares usados e pesos, candidatos com
 níveis, score e carga, pessoa escolhida e motivo. Não guarda texto do email.
 
 ## Exemplo (um par)
@@ -90,7 +98,28 @@ Ana nível 4 com três tickets; Bruno nível 3 com um; Carla nível 2 sem ticket
 Escolhe-se **Bruno**: Carla fica fora do grupo 3/4 e Bruno tem menos carga
 que Ana. Com a mesma carga, escolhe-se Ana, pelo nível.
 
+## 8. Escrita na Tickets Table (`src/atualizar_tickets.py`)
+
+Escreve numa **cópia** (artefacto `tickets-atualizado/`); o Excel do repositório não é alterado.
+Resumo em `_alteracoes-excel.json` (sem texto de emails).
+
+- **A – email sem `ticket_id`:** nova linha no fim da tabela. `Ticket` = `I<AAMMDD>_<nº da última linha + 1>`
+  (ex.: `I261103_900010`): copia o prefixo do ticket anterior (o último da tabela com o padrão
+  `…_9NNNNN`) e soma 1 ao número; se esse ID já existir, avança. Não usa a data de hoje nem a do email.
+  `Data Receção` **não é preenchida por agora** (é uma fórmula que lê a data do ID, que aqui seria a do
+  ticket anterior). Rever quando houver leitura do Outlook (`COLUNAS_NAO_PREENCHIDAS` em
+  `atualizar_tickets.py`). Preenche `Macro Categoria2`
+  e `Módulo` (se o LLM os indicou), `Responsável` e, havendo responsável, `Ação Equipa` = "Em análise".
+- **B1 – `ticket_id` que não existe na tabela:** igual ao A, com o ID do email.
+- **B2 – `ticket_id` que já existe:** só `Comentário`: acrescenta ao texto existente o assunto e o corpo do
+  email, com data/hora UTC, e pinta a célula de **laranja**.
+- **Sem atribuição** (triagem ou sem candidatos): `Responsável` fica vazio, a **vermelho**, com nota a explicar o motivo.
+- **Não escreve:** duplicados e emails sem classificação válida (ficam só em `_alteracoes-excel.json`).
+- Limitações: o openpyxl não preserva as ligações Power Query (`connections.xml`) nem as vistas
+  nomeadas do Excel; por isso a cópia serve para revisão, não para substituir o original sem verificar.
+- `Ação Equipa` fica vazia quando não há atribuição; com atribuição é "Em análise", por isso as linhas novas
+  contam para a carga nas execuções seguintes (se a tabela atualizada for a usada como entrada).
+
 ## Pendente
 
-Afinar parâmetros com os resultados reais, decidir a escrita no Excel
-(destino, conflitos, campos manuais) e validar a regra do ticket já existente.
+Afinar parâmetros com os resultados reais e validar a regra do ticket já existente.

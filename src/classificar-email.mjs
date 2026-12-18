@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -234,6 +235,14 @@ export function classificarComCorrecao({ prompt, catalogos, chamarLLM }) {
   }
 }
 
+// Hash do assunto e corpo normalizados (minusculas, espacos colapsados); nao guarda texto.
+export function hashEmail(email) {
+  const normalizar = (texto) => String(texto ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return createHash('sha256')
+    .update(JSON.stringify([normalizar(email.subject), normalizar(email.body?.content)]))
+    .digest('hex');
+}
+
 export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM }) {
   validarCatalogos(catalogos);
   assert.ok(instrucoes.trim(), 'O ficheiro de prompt esta vazio.');
@@ -245,12 +254,22 @@ export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM 
     'O nome _resumo.json esta reservado para o resumo do lote.');
   mkdirSync(saida, { recursive: true });
   const registos = [];
+  const vistos = new Map();
   for (const ficheiro of ficheiros) {
     let registo;
     let prompt;
     try {
       const email = JSON.parse(readFileSync(join(pasta, ficheiro), 'utf8'));
       prompt = prepararPrompt(instrucoes, email, catalogos);
+      const hash = hashEmail(email);
+      if (vistos.has(hash)) {
+        const original = vistos.get(hash);
+        registo = { ficheiro, estado: 'duplicado', duplicado_de: original, hash, tentativas: [] };
+        prompt = undefined;
+        console.log(`Duplicado: ${ficheiro} igual a ${original}; sem chamada ao LLM.`);
+      } else {
+        vistos.set(hash, ficheiro);
+      }
     } catch (error) {
       const erro = registarErro('entrada', error);
       registo = { ficheiro, estado: 'erro', erro, tentativas: [] };
@@ -267,6 +286,7 @@ export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM 
     total: registos.length,
     sucessos: registos.filter(({ estado }) => estado === 'ok').length,
     erros: registos.filter(({ estado }) => estado === 'erro').length,
+    duplicados: registos.filter(({ estado }) => estado === 'duplicado').length,
     ficheiros: registos.map(({ ficheiro, estado }) => ({ ficheiro, estado }))
   };
   writeFileSync(join(saida, '_resumo.json'), JSON.stringify(resumo, null, 2) + '\n');

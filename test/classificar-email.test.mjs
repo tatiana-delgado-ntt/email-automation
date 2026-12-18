@@ -274,7 +274,7 @@ test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e 
     const saida = join(root, 'saida');
     mkdirSync(pasta);
     for (const nome of ['a.json', 'c.JSON', 'e.json', 'f.json']) {
-      writeFileSync(join(pasta, nome), JSON.stringify(email));
+      writeFileSync(join(pasta, nome), JSON.stringify({ ...email, subject: `Assunto ${nome}` }));
     }
     writeFileSync(join(pasta, 'b.json'), '{');
     writeFileSync(join(pasta, 'd.json'), JSON.stringify({ subject: 'Sem corpo' }));
@@ -323,6 +323,36 @@ test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e 
       if (etapa === 'entrada') assert.deepEqual(registo.tentativas, []);
       assert.ok(!texto.includes('DADOS QUE NAO DEVEM'));
     }
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});
+
+test('lote deteta duplicados pelo hash, sem chamar o LLM nem guardar texto', () => {
+  const root = mkdtempSync(join(tmpdir(), 'emails-dup-'));
+  try {
+    const pasta = join(root, 'entrada');
+    const saida = join(root, 'saida');
+    mkdirSync(pasta);
+    writeFileSync(join(pasta, 'a.json'), JSON.stringify(email));
+    writeFileSync(join(pasta, 'b.json'), JSON.stringify({
+      ...email, subject: `  ${email.subject.toUpperCase()} `,
+      body: { ...email.body, content: `${email.body.content}\n\n` }
+    }));
+    writeFileSync(join(pasta, 'c.json'), JSON.stringify({ ...email, subject: 'Outro assunto' }));
+    let chamadas = 0;
+    const resumo = processarPasta({
+      pasta, saida, instrucoes: 'INSTRUCOES', catalogos,
+      chamarLLM() { chamadas++; return JSON.stringify(valido); }
+    });
+    assert.equal(chamadas, 2);
+    assert.deepEqual([resumo.sucessos, resumo.erros, resumo.duplicados], [2, 0, 1]);
+    const texto = readFileSync(join(saida, 'b.json'), 'utf8');
+    const registo = JSON.parse(texto);
+    assert.equal(registo.estado, 'duplicado');
+    assert.equal(registo.duplicado_de, 'a.json');
+    assert.match(registo.hash, /^[0-9a-f]{64}$/);
+    assert.ok(!texto.includes(email.body.content));
   } finally {
     rmSync(root, { recursive: true });
   }

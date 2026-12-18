@@ -38,6 +38,9 @@ Cada dominio e competencia devem formar um par existente na mesma linha da TAXON
 Não combines linhas, cries competências ou devolvas pares duplicados.
 Todos os candidatos devem ter dominio e competencia não vazios.
 Escolhe competências relevantes para investigar ou resolver, não tecnologias incidentais.
+A competência tem de fazer sentido pelo nome completo, não por um fragmento isolado (por exemplo "S4" ou "SAP").
+Não assumas ligações entre sistemas e áreas de negócio que o email não indique.
+Se só houver o sistema e nenhum contexto da área, usa confidence_par baixa.
 Não forces um par só porque existe uma macrocategoria ou um módulo adequado.
 Ordena por adequação à evidência, com confidence_par não crescente.
 O primeiro candidato é a proposta principal; os seguintes são outras opções sustentadas.

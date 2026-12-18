@@ -68,7 +68,7 @@ def ler_tickets(caminho):
 
 def pares_relevantes(pares):
     primeiro = pares[0]["confidence_par"]
-    escolhidos = [p for p in pares if primeiro - p["confidence_par"] <= MARGEM_PARES]
+    escolhidos = [p for p in pares if round(primeiro - p["confidence_par"], 6) <= MARGEM_PARES]
     total = sum(p["confidence_par"] for p in escolhidos)
     return [(p, p["confidence_par"] / total) for p in escolhidos]
 
@@ -114,9 +114,13 @@ def decidir(resultado, matriz, carga):
 
 
 def atribuir_lote(resultados, matriz, ids_existentes, carga):
-    """resultados: lista de (ficheiro, resultado|None). A carga e atualizada em memoria."""
+    """resultados: lista de (ficheiro, resultado|None[, duplicado_de]). A carga e atualizada em memoria."""
     saida = []
-    for ficheiro, resultado in resultados:
+    for ficheiro, resultado, *resto in resultados:
+        if resto and resto[0]:
+            # Duplicado: nao ha nova atribuicao nem carga; a decisao e a do ficheiro original.
+            saida.append({"ficheiro": ficheiro, "estado": "duplicado", "duplicado_de": resto[0]})
+            continue
         if resultado is None:
             saida.append({"ficheiro": ficheiro, "estado": "sem_classificacao"})
             continue
@@ -147,7 +151,8 @@ def main():
         if caminho.name == "_resumo.json":
             continue
         registo = json.loads(caminho.read_text(encoding="utf-8"))
-        entradas.append((caminho.name, registo.get("resultado") if registo["estado"] == "ok" else None))
+        entradas.append((caminho.name, registo.get("resultado") if registo["estado"] == "ok" else None,
+                         registo.get("duplicado_de")))
     decisoes = atribuir_lote(entradas, matriz, ids, carga)
     args.saida.mkdir(parents=True, exist_ok=True)
     (args.saida / "_atribuicoes.json").write_text(

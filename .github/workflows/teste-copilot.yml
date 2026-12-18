@@ -77,6 +77,14 @@ jobs:
             python src/atribuir.py "$RUNNER_TEMP/resultados-emails" "data/Ficheiros Excel/Matriz Skills.xlsx" "data/Ficheiros Excel/Tickets Table.xlsx" "$RUNNER_TEMP/atribuicoes"
           fi
 
+      - name: Atualizar copia da Tickets Table (nao altera o ficheiro do repositorio)
+        if: ${{ always() && inputs.emails == 'pasta' }}
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" ]; then
+            python src/atualizar_tickets.py "data/Emails JSONs" "$RUNNER_TEMP/resultados-emails" "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" "data/Ficheiros Excel/Tickets Table.xlsx" "$RUNNER_TEMP/tickets-atualizado"
+          fi
+
       - name: Disponibilizar resultado para download
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -89,5 +97,6 @@ jobs:
             ${{ runner.temp }}/catalogos-classificacao.json
             ${{ runner.temp }}/resultados-emails/
             ${{ runner.temp }}/atribuicoes/
+            ${{ runner.temp }}/tickets-atualizado/
           if-no-files-found: error
           retention-days: 7

@@ -40,6 +40,13 @@ class TestAtribuir(unittest.TestCase):
         d = decidir(resultado(0.6, 0.45), MATRIZ, {})
         self.assertEqual(len(d["pares_usados"]), 2)
 
+    def test_margem_exata_nao_falha_por_virgula_flutuante(self):
+        # 0.40-0.25 = 0.15000000000000002 em float
+        d = decidir(resultado(0.40, 0.25, 0.25), MATRIZ, {})
+        self.assertEqual(len(d["pares_usados"]), 3)
+        d = decidir(resultado(0.40, 0.24), MATRIZ, {})
+        self.assertEqual(len(d["pares_usados"]), 1)
+
     def test_multi_par_pesa_niveis_por_confianca(self):
         # pesos 0.5/0.5: Ana=3.0, Bruno=3.5; Ana fora da margem 0.5 apenas se diferenca > 0.5
         d = decidir(resultado(0.5, 0.5), MATRIZ, {"ana": 0, "bruno": 5})
@@ -47,6 +54,12 @@ class TestAtribuir(unittest.TestCase):
         d = decidir(resultado(0.5, 0.5), {P1: {"Ana": 3, "Bruno": 3}, P2: {"Bruno": 4}},
                     {"ana": 0, "bruno": 5})
         self.assertEqual(d["escolhido"], "Bruno")  # Ana 1.5 vs Bruno 3.5: fora da margem
+
+    def test_duplicado_nao_conta_carga(self):
+        carga = {}
+        saida = atribuir_lote([("a", resultado(0.8)), ("b", None, "a")], MATRIZ, set(), carga)
+        self.assertEqual(saida[1], {"ficheiro": "b", "estado": "duplicado", "duplicado_de": "a"})
+        self.assertEqual(carga, {"ana": 1})
 
     def test_sem_candidatos(self):
         self.assertEqual(decidir(resultado(0.8), {}, {})["estado"], "sem_candidatos")
