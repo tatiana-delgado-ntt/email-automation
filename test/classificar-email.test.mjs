@@ -22,7 +22,7 @@ const valido = {
   macro_categoria: 'Integração SAP', confidence_macro_categoria: 0.9,
   modulo: 'Integrações', confidence_modulo: 0.9, pares_candidatos: [candidato],
   needs_triage: false, reason: 'Falha de integracao explicita.',
-  summary: 'Investigar integracao', ticket_id: 'S123'
+  summary: 'Investigar integracao', ticket_id: 'S123', tipo_pedido: 'incidente'
 };
 const email = { subject: 'Assunto', body: { contentType: 'text', content: 'Corpo' } };
 
@@ -120,6 +120,7 @@ test('valida tipos, confiancas e chaves exatas incluindo candidatos', () => {
   }
   for (const patch of [
     { needs_triage: 'false' }, { reason: '' }, { modulo: null }, { ticket_id: ' ' },
+    { tipo_pedido: '' }, { tipo_pedido: 'Incidente' }, { tipo_pedido: 'outro' },
     { category: 'backend' }, { confidence: 0.9 }, { dominio: 'A' }, { extra: true }
   ]) {
     assert.throws(() => validarResultado({ ...valido, ...patch }, catalogos));

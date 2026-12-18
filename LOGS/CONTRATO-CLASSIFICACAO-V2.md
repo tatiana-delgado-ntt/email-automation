@@ -79,6 +79,7 @@ Os marcadores de dominio/competencia devem ser substituidos por um par real:
   ],
   "needs_triage": true,
   "ticket_id": "",
+  "tipo_pedido": "pedido",
   "summary": "Informação insuficiente para identificar o pedido.",
   "reason": "Sem macrocategoria ou módulo sustentados; par proposto exige revisão."
 }
@@ -95,7 +96,8 @@ Um candidato tem exatamente esta forma:
 }
 ```
 
-- Sao exatamente nove chaves de topo, mas diferentes das nove anteriores.
+- Sao exatamente dez chaves de topo. `tipo_pedido` e obrigatorio e so aceita
+  `"incidente"` ou `"pedido"`; define o prefixo `I`/`S` dos tickets novos.
 - As listas de candidatos exigem entre um e tres pares distintos e sustentados.
   Lista vazia e erro de validacao, mesmo com triagem sinalizada.
 - A ordem indica adequacao decrescente, com confianca nao crescente.

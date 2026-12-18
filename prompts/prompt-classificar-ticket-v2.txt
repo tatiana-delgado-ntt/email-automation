@@ -78,6 +78,10 @@ ou pedido de suporte já existente. Preserva grafia e zeros iniciais. Não uses 
 contrato, entrega ou mensagem. Sem um único identificador inequívoco (por exemplo,
 quando o email pede a abertura de um ticket novo), devolve "".
 Não acrescentes espaços nas pontas de ticket_id.
+tipo_pedido: "incidente" se o email descreve algo que deixou de funcionar ou funciona mal
+(erro, falha, indisponibilidade, comportamento inesperado); "pedido" se solicita algo novo
+ou uma ação (acesso, criação, alteração, configuração, informação). Em caso de dúvida, "pedido".
+Devolve sempre exatamente um destes dois valores, em minúsculas.
 summary: resumo factual em PT-PT, com no máximo doze (12) palavras, sem dados pessoais,
 segredos ou identificadores de tickets. Se o pedido não for compreensível,
 resume essa insuficiência sem inventar um pedido.
@@ -87,9 +91,9 @@ parafraseia a evidência em vez de copiar dados sensíveis do email.
 
 SAÍDA
 Devolve apenas um objeto JSON válido, sem Markdown nem texto adicional,
-com exatamente estas nove chaves:
+com exatamente estas dez chaves:
 macro_categoria, confidence_macro_categoria, modulo, confidence_modulo,
-pares_candidatos, needs_triage, ticket_id, summary, reason.
+pares_candidatos, needs_triage, ticket_id, tipo_pedido, summary, reason.
 Usa strings nos campos textuais, números nas confianças, um booleano em
 needs_triage e uma lista de objetos em pares_candidatos.
 Não devolvas category, confidence, dominio, competencia ou confidence_par

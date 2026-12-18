@@ -1,11 +1,12 @@
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.worksheet.table import Table
 
-from src.atualizar_tickets import LARANJA, VERMELHO, Tabela, atualizar
+from src.atualizar_tickets import FUSO, LARANJA, VERMELHO, Tabela, atualizar, data_do_email
 
 CABECALHOS = ["Ticket", "Data Receção", "Módulo", "Macro Categoria2", "Responsável", "Ação Equipa", "Comentário"]
 AGORA = "2026-11-03 10:00 UTC"
@@ -23,14 +24,17 @@ def criar_folha():
     return wb, ws
 
 
-def entrada(nome, ticket="", estado="sugerida", escolhido="Carla", macro="Macro", modulo="Mod", resultado=True):
+def entrada(nome, ticket="", estado="sugerida", escolhido="Carla", macro="Macro", modulo="Mod", resultado=True,
+            tipo="incidente", recebido="2026-11-03T09:30:00Z"):
     decisao = {"ficheiro": nome, "estado": estado}
     if estado == "sugerida":
         decisao["escolhido"] = escolhido
     elif estado != "duplicado":
         decisao["motivo"] = "Porque sim."
-    res = {"ticket_id": ticket, "macro_categoria": macro, "modulo": modulo} if resultado else None
-    return {"ficheiro": nome, "email": {"subject": "Assunto X", "body": {"content": "Corpo do email"}},
+    res = ({"ticket_id": ticket, "macro_categoria": macro, "modulo": modulo, "tipo_pedido": tipo}
+           if resultado else None)
+    return {"ficheiro": nome,
+            "email": {"subject": "Assunto X", "body": {"content": "Corpo do email"}, "receivedDateTime": recebido},
             "decisao": decisao, "resultado": res}
 
 
@@ -43,7 +47,7 @@ class TestAtualizarTickets(unittest.TestCase):
         acoes = atualizar(self.tabela, [entrada("a.json")], AGORA)
         self.assertEqual(acoes[0]["caso"], "A")
         self.assertEqual(self.ws["A4"].value, "I261103_900010")
-        self.assertIsNone(self.ws["B4"].value)  # Data Rececao nao e preenchida por agora
+        self.assertEqual(self.ws["B4"].value, '=IFERROR(DATE(2026,11,3),"")')  # formula da Data Rececao
         self.assertEqual([self.ws["C4"].value, self.ws["D4"].value, self.ws["E4"].value],
                          ["Mod", "Macro", "Carla"])
         self.assertEqual(self.ws.tables["Tickets"].ref, "A1:G4")
@@ -52,6 +56,31 @@ class TestAtualizarTickets(unittest.TestCase):
         atualizar(self.tabela, [entrada("a.json"), entrada("b.json")], AGORA)
         self.assertEqual([self.ws["A4"].value, self.ws["A5"].value],
                          ["I261103_900010", "I261103_900011"])
+
+    def test_prefixo_pelo_tipo_e_contagem_partilhada_no_dia(self):
+        atualizar(self.tabela, [entrada("a.json", tipo="pedido"), entrada("b.json", tipo="incidente")], AGORA)
+        self.assertEqual([self.ws["A4"].value, self.ws["A5"].value],
+                         ["S261103_900010", "I261103_900011"])
+
+    def test_tipo_desconhecido_assume_pedido(self):
+        atualizar(self.tabela, [entrada("a.json", tipo="outro")], AGORA)
+        self.assertEqual(self.ws["A4"].value[0], "S")
+
+    def test_data_do_id_vem_do_email_e_cada_dia_reinicia_a_contagem(self):
+        atualizar(self.tabela, [entrada("a.json", recebido="2026-11-04T08:00:00Z"),
+                                entrada("b.json", recebido="2026-11-04T09:00:00Z"),
+                                entrada("c.json", recebido="2026-11-05T09:00:00Z")], AGORA)
+        self.assertEqual([self.ws["A4"].value, self.ws["A5"].value, self.ws["A6"].value],
+                         ["I261104_900001", "I261104_900002", "I261105_900001"])
+
+    def test_data_usa_a_hora_de_lisboa(self):
+        if FUSO is timezone.utc:
+            self.skipTest("Sem base de dados de fusos horarios (tzdata).")
+        self.assertEqual(data_do_email({"receivedDateTime": "2026-07-01T23:30:00Z"}), "260702")
+
+    def test_email_sem_data_usa_a_data_atual(self):
+        hoje = datetime.now(timezone.utc).astimezone(FUSO).strftime("%y%m%d")
+        self.assertEqual(data_do_email({}), hoje)
 
     def test_sem_atribuicao_fica_vermelho_com_nota(self):
         atualizar(self.tabela, [entrada("a.json", estado="triagem")], AGORA)
@@ -84,20 +113,16 @@ class TestAtualizarTickets(unittest.TestCase):
         self.assertNotEqual(self.ws["E5"].fill.fgColor.rgb, VERMELHO.fgColor.rgb)
         self.assertEqual(self.ws["E5"].value, "Carla")
 
-    def test_id_e_o_do_ticket_anterior_mais_um_com_o_mesmo_prefixo(self):
-        self.ws["A3"].value = "I261012_900099"  # prefixo diferente: o novo ID copia-o
-        self.assertEqual(Tabela(self.ws).novo_id(), "I261012_900100")
-
-    def test_ultima_linha_fora_do_padrao_usa_o_ultimo_id_com_padrao(self):
+    def test_numero_continua_apos_o_maior_do_dia_mesmo_com_linhas_fora_do_padrao(self):
         self.ws.append(["S260101_000001", None, None, None, None, None, None])
         self.ws.tables["Tickets"].ref = "A1:G4"
-        self.assertEqual(Tabela(self.ws).novo_id(), "I261103_900010")
+        self.assertEqual(Tabela(self.ws).novo_id("incidente", "261103"), "I261103_900010")
 
     def test_nao_repete_ids_ja_existentes(self):
-        self.ws["A2"].value = "I261103_900010"  # ja usado numa linha anterior
+        self.ws["A2"].value = "S261103_900010"  # numero ja usado no dia por outro tipo
         tabela = Tabela(self.ws)
-        self.assertEqual(tabela.novo_id(), "I261103_900011")
-        self.assertEqual(tabela.novo_id(), "I261103_900012")
+        self.assertEqual(tabela.novo_id("incidente", "261103"), "I261103_900011")
+        self.assertEqual(tabela.novo_id("pedido", "261103"), "S261103_900012")
 
     def test_com_responsavel_acao_equipa_em_analise_e_sem_nao(self):
         atualizar(self.tabela, [entrada("a.json"), entrada("b.json", estado="triagem")], AGORA)

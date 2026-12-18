@@ -1,6 +1,8 @@
 """Atualiza uma COPIA da Tickets Table com o resultado da classificacao e da atribuicao.
 
-Caso A (email sem ticket_id): nova linha com ID gerado, Macro Categoria2, Modulo e Responsavel.
+Caso A (email sem ticket_id): nova linha com ID gerado (<I|S><AAMMDD>_9NNNNN), Macro Categoria2, Modulo e Responsavel.
+O prefixo vem do tipo_pedido (incidente -> I, pedido -> S) e a data de receivedDateTime do email.
+Tipificacao EV e Data Rececao preenchem-se pelas formulas das colunas, que derivam do ID.
 Caso B1 (ticket_id que nao existe na tabela): nova linha com o ID do email, como no caso A.
 Caso B2 (ticket_id que ja existe): so o Comentario (acrescenta o email), celula laranja.
 Sem atribuicao: Responsavel fica vazio, a vermelho e com comentario (nota) a explicar porque.
@@ -18,19 +20,25 @@ from openpyxl.comments import Comment
 from openpyxl.styles import PatternFill
 from openpyxl.utils.cell import range_boundaries
 
+try:
+    from zoneinfo import ZoneInfo
+    FUSO = ZoneInfo("Europe/Lisbon")
+except Exception:  # sem base de dados de fusos (instalar tzdata)
+    FUSO = timezone.utc
+
 FOLHA = "Tickets"
 TABELA = "Tickets"
 # Cores pedidas: vermelho = sem atribuicao; laranja = novo email num ticket existente.
 VERMELHO = PatternFill("solid", fgColor="FFFF0000")
 LARANJA = PatternFill("solid", fgColor="FFFFC000")
-# Os IDs gerados pela automacao (ex.: I261103_900009) mantem o prefixo do ticket anterior e o numero 9NNNNN sobe 1.
-PADRAO_ID = re.compile(r"^(.*_)(9\d{5})$")
+# IDs gerados pela automacao: <I|S><AAMMDD>_9NNNNN. A gama 9NNNNN e provisoria (os numeros reais
+# sao atribuidos pela ferramenta de tickets de origem) e o contador reinicia em cada dia.
+PADRAO_ID = re.compile(r"^[IS](\d{6})_(9\d{5})$")
+PREFIXO_POR_TIPO = {"incidente": "I", "pedido": "S"}
+PRIMEIRO_NUMERO = 900000
 # O Excel limita o texto de uma celula a 32767 caracteres.
 LIMITE_CELULA = 32000
 AUTOR = "Automacao"
-# Colunas calculadas que nao se preenchem por agora: a Data Rececao deriva do ID e, como o ID repete o
-# prefixo do ticket anterior, nao refletiria a data real do email. Rever quando houver leitura do Outlook.
-COLUNAS_NAO_PREENCHIDAS = {"data rececao"}
 # Valor de "Acao Equipa" quando ha responsavel; e o que conta para a carga em atribuir.py.
 ACAO_COM_RESPONSAVEL = "Em análise"
 
@@ -42,6 +50,18 @@ def _norm(valor):
 
 def _id(valor):
     return str(valor or "").strip().upper()
+
+
+def data_do_email(email):
+    """AAMMDD da data de rececao do email (hora de Lisboa); sem data valida, usa a data atual."""
+    recebido = (email or {}).get("receivedDateTime")
+    try:
+        momento = datetime.fromisoformat(str(recebido).replace("Z", "+00:00"))
+        if momento.tzinfo is None:
+            momento = momento.replace(tzinfo=timezone.utc)
+    except ValueError:
+        momento = datetime.now(timezone.utc)
+    return momento.astimezone(FUSO).strftime("%y%m%d")
 
 
 class Tabela:
@@ -64,37 +84,34 @@ class Tabela:
         for c in range(self.col_min, self.col_max + 1):
             for linha in range(self.ultima, self.linha_cab, -1):
                 valor = ws.cell(linha, c).value
-                if _norm(ws.cell(self.linha_cab, c).value) in COLUNAS_NAO_PREENCHIDAS:
-                    break
                 if isinstance(valor, str) and valor.startswith("="):
                     self.formulas[c] = valor
                     break
-        self.ultimo_id = None
+        self.ultimo_numero = {}
         for linha in range(self.linha_cab + 1, self.ultima + 1):
             ticket = _id(ws.cell(linha, self.colunas["ticket"]).value)
             if not ticket:
                 continue
             self.indice.setdefault(ticket, linha)
-            m = PADRAO_ID.match(ticket)
-            if m:
-                self.ultimo_id = (m.group(1), int(m.group(2)))
-        if self.ultimo_id is None:
-            raise ValueError("Nenhum ticket com o padrao I<AAMMDD>_9<NNNNN> para continuar a sequencia.")
+            self._registar_numero(ticket)
+
+    def _registar_numero(self, ticket):
+        m = PADRAO_ID.match(ticket)
+        if m:
+            dia, numero = m.group(1), int(m.group(2))
+            self.ultimo_numero[dia] = max(self.ultimo_numero.get(dia, PRIMEIRO_NUMERO), numero)
 
     def celula(self, linha, nome):
         return self.ws.cell(linha, self.colunas[nome])
 
-    def novo_id(self):
-        """ID do ticket anterior (o ultimo com este padrao na tabela) com o numero + 1; salta IDs ja usados."""
-        prefixo, numero = self.ultimo_id
-        while True:
-            numero += 1
-            if numero > 999999:
-                raise ValueError("Sequencia de tickets 9xxxxx esgotada.")
-            ticket = f"{prefixo}{numero}"
-            if ticket not in self.indice:
-                self.ultimo_id = (prefixo, numero)
-                return ticket
+    def novo_id(self, tipo, dia):
+        """<I|S><dia>_9NNNNN: o numero e o seguinte ao maior ja usado nesse dia (I e S partilham a contagem)."""
+        numero = self.ultimo_numero.get(dia, PRIMEIRO_NUMERO) + 1
+        if numero > 999999:
+            raise ValueError(f"Sequencia de tickets 9xxxxx esgotada para o dia {dia}.")
+        ticket = f"{PREFIXO_POR_TIPO[tipo]}{dia}_{numero}"
+        self.ultimo_numero[dia] = numero
+        return ticket
 
     def nova_linha(self, ticket):
         """Acrescenta uma linha a tabela, copiando estilo e formulas (ex.: Data Rececao) da linha-modelo."""
@@ -111,6 +128,7 @@ class Tabela:
             self.tabela.autoFilter.ref = ref
         self.celula(linha, "ticket").value = ticket
         self.indice[_id(ticket)] = linha
+        self._registar_numero(_id(ticket))
         return linha
 
 
@@ -164,7 +182,9 @@ def atualizar(tabela, entradas, agora):
             acoes.append({"ficheiro": ficheiro, "caso": "B2", "ticket": ticket, "linha": linha})
             continue
         caso = "B1" if ticket else "A"
-        ticket = ticket or tabela.novo_id()
+        tipo = resultado.get("tipo_pedido")
+        ticket = ticket or tabela.novo_id(tipo if tipo in PREFIXO_POR_TIPO else "pedido",
+                                          data_do_email(e["email"]))
         linha = tabela.nova_linha(ticket)
         if resultado.get("macro_categoria"):
             tabela.celula(linha, "macro categoria2").value = resultado["macro_categoria"]

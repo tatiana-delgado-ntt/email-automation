@@ -83,11 +83,13 @@ export function validarResultado(result, catalogos) {
   validarCatalogos(catalogos);
   validarChaves(result, [
     'confidence_macro_categoria', 'confidence_modulo', 'macro_categoria', 'modulo',
-    'needs_triage', 'pares_candidatos', 'reason', 'summary', 'ticket_id'
+    'needs_triage', 'pares_candidatos', 'reason', 'summary', 'ticket_id', 'tipo_pedido'
   ], 'resposta');
-  for (const field of ['macro_categoria', 'modulo', 'reason', 'summary', 'ticket_id']) {
+  for (const field of ['macro_categoria', 'modulo', 'reason', 'summary', 'ticket_id', 'tipo_pedido']) {
     exigir(typeof result[field] === 'string', `${field}: deve ser string.`);
   }
+  exigir(['incidente', 'pedido'].includes(result.tipo_pedido),
+    'tipo_pedido: deve ser "incidente" ou "pedido".');
   exigir(typeof result.needs_triage === 'boolean', 'needs_triage: deve ser booleano.');
   exigir(result.ticket_id === result.ticket_id.trim(), 'ticket_id: nao deve ter espacos nas pontas.');
   for (const field of ['confidence_macro_categoria', 'confidence_modulo']) {
