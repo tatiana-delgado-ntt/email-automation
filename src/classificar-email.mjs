@@ -243,13 +243,19 @@ export function hashEmail(email) {
     .digest('hex');
 }
 
-export function processarPasta({ pasta, saida, instrucoes, catalogos, chamarLLM }) {
+export function processarPasta({
+  pasta, saida, instrucoes, catalogos, chamarLLM, ficheirosSelecionados
+}) {
   validarCatalogos(catalogos);
   assert.ok(instrucoes.trim(), 'O ficheiro de prompt esta vazio.');
-  const ficheiros = readdirSync(pasta, { withFileTypes: true })
+  const ficheirosDisponiveis = readdirSync(pasta, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.json'))
     .map((entry) => entry.name).sort();
+  const ficheiros = ficheirosSelecionados ?? ficheirosDisponiveis;
   assert.ok(ficheiros.length > 0, 'A pasta nao contem emails JSON.');
+  assert.ok(new Set(ficheiros).size === ficheiros.length
+    && ficheiros.every((nome) => ficheirosDisponiveis.includes(nome)),
+  'Um ou mais emails selecionados nao existem na pasta.');
   assert.ok(!ficheiros.some((nome) => nome.toLowerCase() === '_resumo.json'),
     'O nome _resumo.json esta reservado para o resumo do lote.');
   mkdirSync(saida, { recursive: true });
@@ -303,10 +309,11 @@ function main() {
   const catalogos = JSON.parse(readFileSync(join(temp, 'catalogos-classificacao.json'), 'utf8'));
   const instrucoes = readFileSync(join(root, 'prompts', 'prompt-classificar-ticket-v2.txt'), 'utf8');
   const modo = process.env.EMAILS_TESTE || 'ficticio';
-  assert.ok(['ficticio', 'pasta'].includes(modo), 'Modo de teste invalido.');
-  if (modo === 'pasta') {
+  assert.ok(['ficticio', 'pasta', '493'].includes(modo), 'Modo de teste invalido.');
+  if (modo === 'pasta' || modo === '493') {
     const resumo = processarPasta({
       pasta: join(root, 'data', 'Emails JSONs'), saida: join(temp, 'resultados-emails'),
+      ficheirosSelecionados: modo === '493' ? ['Pedido-analise-I260630_000493.json'] : undefined,
       instrucoes, catalogos, chamarLLM: (prompt) => chamarCopilot(prompt, temp)
     });
     if (resumo.erros > 0) process.exitCode = 1;

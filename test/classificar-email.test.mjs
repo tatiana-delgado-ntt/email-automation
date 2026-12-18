@@ -373,6 +373,36 @@ test('lote rejeita pasta vazia e catalogos invalidos sem chamadas ao LLM', () =>
   }
 });
 
+test('lote selecionado processa apenas os emails pedidos e rejeita ficheiros inexistentes', () => {
+  const root = mkdtempSync(join(tmpdir(), 'emails-selecionados-'));
+  try {
+    const pasta = join(root, 'entrada');
+    const saida = join(root, 'saida');
+    mkdirSync(pasta);
+    for (const nome of ['493.json', 'outro.json']) {
+      writeFileSync(join(pasta, nome), JSON.stringify(email));
+    }
+    let chamadas = 0;
+    const resumo = processarPasta({
+      pasta, saida, ficheirosSelecionados: ['493.json'],
+      instrucoes: 'INSTRUCOES', catalogos,
+      chamarLLM() { chamadas++; return JSON.stringify(valido); }
+    });
+    assert.equal(chamadas, 1);
+    assert.equal(resumo.total, 1);
+    assert.deepEqual(resumo.ficheiros, [{ ficheiro: '493.json', estado: 'ok' }]);
+    assert.deepEqual(JSON.parse(readFileSync(join(saida, '_resumo.json'), 'utf8')), resumo);
+    assert.throws(() => processarPasta({
+      pasta, saida: join(root, 'saida-inexistente'),
+      ficheirosSelecionados: ['nao-existe.json'],
+      instrucoes: 'INSTRUCOES', catalogos,
+      chamarLLM: () => assert.fail('Nao deve chamar LLM')
+    }), /emails selecionados nao existem/);
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});
+
 test('lote persiste correcao bem-sucedida e historico sem guardar resposta bruta', () => {
   const root = mkdtempSync(join(tmpdir(), 'emails-correcao-'));
   try {

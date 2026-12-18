@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       emails:
-        description: "Emails a testar: pasta = todos os JSON em data/Emails JSONs"
+        description: "Email a testar: 493 = I260630_000493; pasta = todos os JSON"
         type: choice
         options:
+          - "493"
           - pasta
           - ficticio
-        default: pasta
+        default: "493"
         required: true
 
 permissions:
@@ -70,7 +71,7 @@ jobs:
         run: node src/classificar-email.mjs
 
       - name: Simular atribuicao (nao escreve nos Excel)
-        if: ${{ always() && inputs.emails == 'pasta' }}
+        if: ${{ always() && (inputs.emails == 'pasta' || inputs.emails == '493') }}
         shell: bash
         run: |
           if [ -d "$RUNNER_TEMP/resultados-emails" ]; then
@@ -78,7 +79,7 @@ jobs:
           fi
 
       - name: Atualizar copia da Tickets Table (nao altera o ficheiro do repositorio)
-        if: ${{ always() && inputs.emails == 'pasta' }}
+        if: ${{ always() && (inputs.emails == 'pasta' || inputs.emails == '493') }}
         shell: bash
         run: |
           if [ -f "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" ]; then
