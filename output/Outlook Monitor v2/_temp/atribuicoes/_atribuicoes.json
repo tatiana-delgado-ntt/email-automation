@@ -1,0 +1,66 @@
+[
+  {
+    "ficheiro": "AAAEMAACO-VxTeIojT7783Q6Wy0MFAADR2YqDAAA.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 1
+      }
+    ],
+    "escolhido": "André Gomes",
+    "motivo": "Carga 1, score 4.0."
+  },
+  {
+    "ficheiro": "AAAEMAACO-VxTeIojT7783Q6Wy0MFAADR2YqEAAA.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 1
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 2
+      }
+    ],
+    "escolhido": "Tomás Miranda",
+    "motivo": "Carga 1, score 3.0."
+  }
+]

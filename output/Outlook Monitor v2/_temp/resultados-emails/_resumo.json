@@ -1,0 +1,16 @@
+{
+  "total": 2,
+  "sucessos": 2,
+  "erros": 0,
+  "duplicados": 0,
+  "ficheiros": [
+    {
+      "ficheiro": "AAAEMAACO-VxTeIojT7783Q6Wy0MFAADR2YqDAAA.json",
+      "estado": "ok"
+    },
+    {
+      "ficheiro": "AAAEMAACO-VxTeIojT7783Q6Wy0MFAADR2YqEAAA.json",
+      "estado": "ok"
+    }
+  ]
+}
