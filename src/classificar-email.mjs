@@ -237,9 +237,11 @@ export function classificarComCorrecao({ prompt, catalogos, chamarLLM }) {
   }
 }
 
-// Hash do assunto e corpo normalizados (minusculas, espacos colapsados); nao guarda texto.
+// Hash do assunto e corpo normalizados (minusculas, espacos colapsados, sem referencias [cid:...] de
+// imagens embutidas, que mudam em cada email); nao guarda texto.
 export function hashEmail(email) {
-  const normalizar = (texto) => String(texto ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const normalizar = (texto) => String(texto ?? '').replace(/\[cid:[^\]]*\]/gi, '')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
   return createHash('sha256')
     .update(JSON.stringify([normalizar(email.subject), normalizar(email.body?.content)]))
     .digest('hex');

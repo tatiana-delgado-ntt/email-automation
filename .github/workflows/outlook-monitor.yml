@@ -85,7 +85,9 @@ jobs:
         run: npm install -g @github/copilot
 
       - name: Classificar emails novos com LLM
+        id: classify
         if: steps.outlook.outputs.novos != '0'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EMAILS_TESTE: pasta
@@ -98,12 +100,24 @@ jobs:
         run: python src/atribuir.py "$RUNNER_TEMP/resultados-emails" "data/Ficheiros Excel/Matriz Skills.xlsx" "$TICKETS_XLSX" "$RUNNER_TEMP/atribuicoes"
 
       - name: Atualizar Tickets Table
+        id: update-tickets
         if: steps.outlook.outputs.novos != '0'
         shell: bash
         run: python src/atualizar_tickets.py "output/emails-detetados" "$RUNNER_TEMP/resultados-emails" "$RUNNER_TEMP/atribuicoes/_atribuicoes.json" "$TICKETS_XLSX" "$RUNNER_TEMP/tickets-atualizado"
 
-      - name: Save state
+      - name: Preparar resultados para download
         if: success() && steps.outlook.outputs.novos != '0'
+        run: >
+          python src/formatar_resultados_outlook.py
+          "output/emails-detetados"
+          "$RUNNER_TEMP/resultados-emails"
+          "$RUNNER_TEMP/atribuicoes/_atribuicoes.json"
+          "$RUNNER_TEMP/tickets-atualizado/_alteracoes-excel.json"
+          "$RUNNER_TEMP/tickets-atualizado"
+          "output/resultados-deteccao"
+
+      - name: Save state
+        if: success() && steps.outlook.outputs.novos != '0' && steps.classify.outcome == 'success'
         run: |
           cp "$RUNNER_TEMP/tickets-atualizado/Tickets Table.xlsx" "state/Tickets Table.xlsx"
           cd state
@@ -120,10 +134,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: resultados-deteccao
-          path: |
-            output/emails-detetados/
-            ${{ runner.temp }}/resultados-emails/
-            ${{ runner.temp }}/atribuicoes/
-            ${{ runner.temp }}/tickets-atualizado/
+          path: output/resultados-deteccao/
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Falhar a run se algum email não foi classificado
+        if: always() && steps.classify.outcome == 'failure'
+        run: exit 1

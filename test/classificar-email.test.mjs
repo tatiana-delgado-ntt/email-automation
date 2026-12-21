@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { classificarComCorrecao, prepararPrompt, processarPasta, validarResultado } from '../src/classificar-email.mjs';
+import { classificarComCorrecao, hashEmail, prepararPrompt, processarPasta, validarResultado } from '../src/classificar-email.mjs';
 
 const catalogos = {
   macro_categorias: ['Integração SAP', 'Acessos Dynamics'],
@@ -327,6 +327,12 @@ test('lote processa JSONs ordenados, continua apos falhas e persiste sucessos e 
   } finally {
     rmSync(root, { recursive: true });
   }
+});
+
+test('hash ignora as referencias cid de imagens embutidas', () => {
+  const com = (cid) => ({ ...email, body: { ...email.body, content: `Corpo\n[cid:${cid}]` } });
+  assert.equal(hashEmail(com('aaa-111')), hashEmail(com('bbb-222')));
+  assert.notEqual(hashEmail(com('aaa-111')), hashEmail({ ...com('aaa-111'), subject: 'Outro' }));
 });
 
 test('lote deteta duplicados pelo hash, sem chamar o LLM nem guardar texto', () => {
