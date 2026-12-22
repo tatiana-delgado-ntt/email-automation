@@ -1,0 +1,15 @@
+[
+  {
+    "ficheiro": "I261221_900004.json",
+    "caso": "A",
+    "ticket": "I261221_900004",
+    "linha": 2202,
+    "responsavel": "Tomás Miranda",
+    "estado": "sugerida"
+  },
+  {
+    "ficheiro": "I261221_900004 duplicado 1.json",
+    "caso": "ignorado",
+    "motivo": "Duplicado de I261221_900004.json."
+  }
+]

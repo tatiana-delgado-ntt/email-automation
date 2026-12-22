@@ -1,0 +1,39 @@
+[
+  {
+    "ficheiro": "I261221_900004.json",
+    "estado": "sugerida",
+    "regra": "1 par: menor carga, maior nivel, nome",
+    "pares_usados": [
+      {
+        "dominio": "Dynamics365",
+        "competencia": "G&P B2C / Continente Mundo Galp",
+        "peso": 1.0
+      }
+    ],
+    "candidatos": [
+      {
+        "pessoa": "Tomás Miranda",
+        "niveis": [
+          3
+        ],
+        "score": 3.0,
+        "carga": 3
+      },
+      {
+        "pessoa": "André Gomes",
+        "niveis": [
+          4
+        ],
+        "score": 4.0,
+        "carga": 4
+      }
+    ],
+    "escolhido": "Tomás Miranda",
+    "motivo": "Carga 3, score 3.0."
+  },
+  {
+    "ficheiro": "I261221_900004 duplicado 1.json",
+    "estado": "duplicado",
+    "duplicado_de": "I261221_900004.json"
+  }
+]

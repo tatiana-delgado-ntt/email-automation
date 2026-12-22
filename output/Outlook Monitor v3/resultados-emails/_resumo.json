@@ -1,0 +1,18 @@
+{
+  "total": 2,
+  "sucessos": 1,
+  "erros": 0,
+  "duplicados": 1,
+  "ficheiros": [
+    {
+      "ficheiro": "I261221_900004 duplicado 1.json",
+      "estado": "duplicado",
+      "ticket": null
+    },
+    {
+      "ficheiro": "I261221_900004.json",
+      "estado": "ok",
+      "ticket": "I261221_900004"
+    }
+  ]
+}
